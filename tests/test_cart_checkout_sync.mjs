@@ -298,7 +298,7 @@ test("Cart & Checkout Sync: Order API rejects line with missing or 'Standard' co
   assert.equal(res5.addOn, false);
 });
 
-test("Dynamic Tier Discounts: Tier 1 is backend 32.20%, Tier 2 is +5% (37.20%), Tier 3 is +10% (42.20%) and preserved till cart page", () => {
+test("Dynamic Tier Discounts: B2B floor is 42% when backend price is retail (e.g. 32.2% or 3%), Tier 2 is +5% (47%), Tier 3 is +10% (52%)", () => {
   const backendProduct = {
     _id: "prod-tulsi-1",
     id: "prod-tulsi-1",
@@ -306,62 +306,62 @@ test("Dynamic Tier Discounts: Tier 1 is backend 32.20%, Tier 2 is +5% (37.20%), 
     name: "Tulsi Planter",
     sku: "GF-TULSI",
     mrp: 4838,
-    price: 3280, // (4838 - 3280) / 4838 = 32.20% discount from backend
+    price: 3280, // (4838 - 3280) / 4838 = 32.20% B2C price -> B2B floor enforces 42%
     colours: ["Sand Dune"],
     colors: [{ id: "c1", name: "Sand Dune", stock: 1000 }]
   };
 
-  // 1. Tier 1 (qty 10, within 1–100) -> discount must be exactly 32.2% from backend
+  // 1. Tier 1 (qty 10, within 1–100) -> discount must be 42% B2B floor
   const tier1Item = computeLineItem({
     ...backendProduct,
     colour: "Sand Dune",
     qty: 10
   });
-  assert.equal(tier1Item.tier1Discount, 32.2, "Tier 1 discount must come from backend 32.20%");
-  assert.equal(tier1Item.discountPct, 32.2, "Line discountPct for Tier 1 must be 32.2%");
+  assert.equal(tier1Item.tier1Discount, 42, "Tier 1 discount must enforce 42% B2B floor");
+  assert.equal(tier1Item.discountPct, 42, "Line discountPct for Tier 1 must be 42%");
   assert.equal(tier1Item.tierNumber, 1);
-  assert.equal(tier1Item.unitPrice, 3280, "Tier 1 unit price matches backend price 3280");
+  assert.equal(tier1Item.unitPrice, 2806, "Tier 1 unit price is 42% off 4838 = 2806");
   assert.equal(tier1Item.lineGross, 48380);
-  assert.equal(tier1Item.lineNet, 32800);
-  assert.equal(tier1Item.lineDiscount, 15580);
+  assert.equal(tier1Item.lineNet, 28060);
+  assert.equal(tier1Item.lineDiscount, 20320);
 
-  // 2. Tier 2 (qty 150, within 101–200) -> discount must be Tier 1 + 5% = 37.2%
+  // 2. Tier 2 (qty 150, within 101–200) -> discount must be Tier 1 + 5% = 47%
   const tier2Item = computeLineItem({
     ...backendProduct,
     colour: "Sand Dune",
     qty: 150
   });
-  assert.equal(tier2Item.tier1Discount, 32.2);
-  assert.equal(tier2Item.discountPct, 37.2, "Tier 2 discount must be Tier 1 + 5% (37.2%)");
+  assert.equal(tier2Item.tier1Discount, 42);
+  assert.equal(tier2Item.discountPct, 47, "Tier 2 discount must be Tier 1 + 5% (47%)");
   assert.equal(tier2Item.tierNumber, 2);
-  assert.equal(tier2Item.unitPrice, Math.round(4838 * (1 - 0.372))); // 3038
+  assert.equal(tier2Item.unitPrice, Math.round(4838 * (1 - 0.47))); // 2564
 
-  // 3. Tier 3 (qty 250, 201+) -> discount must be Tier 2 + 5% (Tier 1 + 10% = 42.2%)
+  // 3. Tier 3 (qty 250, 201+) -> discount must be Tier 2 + 5% (Tier 1 + 10% = 52%)
   const tier3Item = computeLineItem({
     ...backendProduct,
     colour: "Sand Dune",
     qty: 250
   });
-  assert.equal(tier3Item.tier1Discount, 32.2);
-  assert.equal(tier3Item.discountPct, 42.2, "Tier 3 discount must be Tier 2 + 5% (42.2%)");
+  assert.equal(tier3Item.tier1Discount, 42);
+  assert.equal(tier3Item.discountPct, 52, "Tier 3 discount must be Tier 2 + 5% (52%)");
   assert.equal(tier3Item.tierNumber, 3);
-  assert.equal(tier3Item.unitPrice, Math.round(4838 * (1 - 0.422))); // 2796
+  assert.equal(tier3Item.unitPrice, Math.round(4838 * (1 - 0.52))); // 2322
 
   // 4. Cart Serialization & Reload Persistence
   // Cart items saved to localStorage and reloaded must preserve the exact discount
   const cartJson = JSON.stringify([tier1Item]);
   const restoredCart = JSON.parse(cartJson).map(computeLineItem);
-  assert.equal(restoredCart[0].discountPct, 32.2, "Cart page reloaded item must show same 32.2% discount");
-  assert.equal(restoredCart[0].unitPrice, 3280, "Cart page unit price must remain 3280");
+  assert.equal(restoredCart[0].discountPct, 42, "Cart page reloaded item must show same 42% discount");
+  assert.equal(restoredCart[0].unitPrice, 2806, "Cart page unit price must remain 2806");
 
   // 5. Quantity Stepper in Cart updating from Tier 1 to Tier 2
   const updatedToTier2 = computeLineItem({ ...restoredCart[0], qty: 120 });
-  assert.equal(updatedToTier2.discountPct, 37.2, "Cart page quantity change to Tier 2 must automatically show 37.2%");
+  assert.equal(updatedToTier2.discountPct, 47, "Cart page quantity change to Tier 2 must automatically show 47%");
   assert.equal(updatedToTier2.tierNumber, 2);
 
   // 6. Quantity Stepper in Cart updating to Tier 3
   const updatedToTier3 = computeLineItem({ ...restoredCart[0], qty: 220 });
-  assert.equal(updatedToTier3.discountPct, 42.2, "Cart page quantity change to Tier 3 must automatically show 42.2%");
+  assert.equal(updatedToTier3.discountPct, 52, "Cart page quantity change to Tier 3 must automatically show 52%");
   assert.equal(updatedToTier3.tierNumber, 3);
 });
 

@@ -674,10 +674,10 @@ export default function ProductDetailView({ product, context, relatedProducts: r
     if (!mounted || !showToast) return;
     if (cartHasPrimaryMoq && lastMoqToastStateRef.current !== "unlocked") {
       lastMoqToastStateRef.current = "unlocked";
-      showToast("✓ Minimum 10 units met in your basket! You can select 1 or more of any product.");
+      showToast("10+ units met! Add other items from qty 1.");
     } else if (!cartHasPrimaryMoq && lastMoqToastStateRef.current === null) {
       lastMoqToastStateRef.current = "locked";
-      showToast("Minimum 10 units required for your first product. Additional items can be added from quantity 1.");
+      showToast("Min 10 units for first item; others from qty 1.");
     }
   }, [mounted, cartHasPrimaryMoq, showToast]);
 
@@ -933,7 +933,7 @@ export default function ProductDetailView({ product, context, relatedProducts: r
   useEffect(() => {
     if (!mounted || !showToast) return;
     if (!cartHasPrimaryMoq && prevQtyRef.current < 10 && totalCombinedQty >= 10) {
-      showToast("🎉 10 units selected! Minimum order requirement met. You can now select any other products in quantities of 1 or more.");
+      showToast("10 units selected! Add other items from qty 1.");
     }
     prevQtyRef.current = totalCombinedQty;
   }, [totalCombinedQty, cartHasPrimaryMoq, mounted, showToast]);

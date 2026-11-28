@@ -252,9 +252,9 @@ export function QuoteProvider({ children }) {
 
     const totalAdded = batchList.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
     if (!cartAlreadyQualifies && incomingTotal >= 10) {
-      showToast(`Added ${totalAdded} pieces! 🎉 10-unit minimum met. You can now add other products with quantity 1 or more.`);
+      showToast(`Added ${totalAdded} pcs! Min 10 met — add others from qty 1.`);
     } else {
-      showToast(`Added ${totalAdded} pieces to quote basket.`);
+      showToast(`Added ${totalAdded} pcs to quote basket.`);
     }
   };
 
@@ -431,22 +431,22 @@ export function QuoteProvider({ children }) {
     >
       {children}
       {toast && (
-        <div className="fixed bottom-20 sm:bottom-24 left-4 right-4 sm:left-auto sm:right-6 z-[99999] animate-in fade-in slide-in-from-bottom-2 duration-200 flex justify-end pointer-events-none">
-          <div className="flex items-center gap-3 bg-white text-slate-800 px-4 py-3.5 rounded-xl shadow-2xl border-2 border-emerald-500 max-w-md w-full sm:w-auto pointer-events-auto">
-            <span className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-[#1b5e3f] flex items-center justify-center font-bold text-xs border border-emerald-300">
-              <Leaf className="w-4 h-4 text-[#1b5e3f]" />
+        <div className="fixed bottom-16 sm:bottom-24 left-3 right-3 sm:left-auto sm:right-6 z-[99999] animate-in fade-in slide-in-from-bottom-2 duration-200 flex justify-center sm:justify-end pointer-events-none">
+          <div className="flex items-center gap-2 sm:gap-3 bg-white/95 backdrop-blur-md text-slate-800 px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl shadow-xl border border-emerald-500/80 max-w-md w-full sm:w-auto pointer-events-auto">
+            <span className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-100 text-[#1b5e3f] flex items-center justify-center border border-emerald-200">
+              <Leaf className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1b5e3f]" />
             </span>
-            <span className="text-xs sm:text-sm font-semibold text-slate-800 flex-1 leading-snug">{toast}</span>
+            <span className="text-[11.5px] sm:text-[13px] font-semibold text-slate-800 flex-1 leading-snug">{toast}</span>
             <Link
               href="/quote"
-              className="text-xs font-bold text-[#1b5e3f] hover:text-emerald-700 underline uppercase tracking-wider ml-1 flex-shrink-0 whitespace-nowrap"
+              className="text-[11px] font-bold text-[#1b5e3f] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 px-2.5 py-1 rounded-lg transition-colors flex-shrink-0 whitespace-nowrap"
             >
               View Basket
             </Link>
             <button
               type="button"
               onClick={() => setToast(null)}
-              className="text-slate-400 hover:text-slate-700 text-lg leading-none ml-1.5 cursor-pointer p-1"
+              className="text-slate-400 hover:text-slate-700 text-base leading-none p-1 flex-shrink-0 cursor-pointer"
               aria-label="Close notification"
             >
               ×
