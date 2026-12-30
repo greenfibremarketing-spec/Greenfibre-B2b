@@ -64,17 +64,17 @@ export default function OccasionGifting() {
             <div className="badge-green mb-1.5 sm:mb-2">
               Curated Gifting
             </div>
-            <h2 className="text-[clamp(18px,5.3vw,22px)] sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight whitespace-nowrap">
+            <h2 className="text-[clamp(18px,5.3vw,22px)] sm:text-2xl md:text-3xl font-extrabold text-[#23452F] tracking-tight leading-tight whitespace-nowrap">
               Occasion-Based Gifting
             </h2>
           </div>
 
           <Link
             href="/contact"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 active:scale-95 flex-shrink-0"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-[#F5EDDC] bg-[#23452F] hover:bg-[#2F5A3E] border border-[#23452F] shadow-2xs transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95 flex-shrink-0"
           >
             <span>Request Custom Quote</span>
-            <ArrowRight className="w-3.5 h-3.5 text-emerald-700" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#F5EDDC]" />
           </Link>
         </header>
 
@@ -130,10 +130,10 @@ export default function OccasionGifting() {
         <div className="sm:hidden mt-4">
           <Link
             href="/contact"
-            className="flex w-full items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 shadow-2xs transition-all active:scale-[0.99]"
+            className="flex w-full items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-[#F5EDDC] bg-[#23452F] hover:bg-[#2F5A3E] border border-[#23452F] shadow-2xs transition-all duration-300 ease-out active:scale-[0.99]"
           >
             <span>Request Custom Quote</span>
-            <ArrowRight className="w-4 h-4 text-emerald-700" />
+            <ArrowRight className="w-4 h-4 text-[#F5EDDC]" />
           </Link>
         </div>
       </div>

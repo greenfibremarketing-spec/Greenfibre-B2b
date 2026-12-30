@@ -173,7 +173,7 @@ export default function HeroSwiper() {
                 }}
                 className={`h-2 transition-all duration-300 rounded-full cursor-pointer ${
                   activeIndex === idx
-                    ? "w-6 bg-emerald-500 shadow-[0_0_10px_rgba(34,197,94,0.6)]"
+                    ? "w-6 bg-[#23452F] shadow-xs"
                     : "w-2 bg-white/40 hover:bg-white/70"
                 }`}
                 aria-label={`Go to slide ${idx + 1}`}

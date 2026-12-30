@@ -309,7 +309,7 @@ export default function CorporateGiftingPage() {
               href="https://wa.me/919217988874"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full bg-emerald-800/80 hover:bg-emerald-800 text-white text-sm font-semibold border border-emerald-700 transition-all inline-flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-[#23452F] hover:bg-[#2F5A3E] text-[#F5EDDC] text-sm font-semibold border border-[#23452F] transition-all duration-300 inline-flex items-center gap-2"
             >
               <MessageCircle className="w-4 h-4 text-emerald-300" />
               <span>Instant WhatsApp Inquiry</span>

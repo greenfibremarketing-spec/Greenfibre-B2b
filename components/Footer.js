@@ -37,7 +37,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-slate-50 border-t border-slate-200 text-slate-600">
+    <footer className="bg-[#23452F] border-t border-[#F5EDDC]/15 text-[#F5EDDC]">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {/* Column 1: Brand info */}
@@ -51,14 +51,14 @@ export default function Footer() {
                 className="h-12 sm:h-14 w-auto max-w-[190px] object-contain flex-shrink-0"
               />
             </Link>
-            <p className="text-xs text-slate-600 leading-relaxed max-w-sm">
+            <p className="text-xs text-[#F5EDDC]/85 leading-relaxed max-w-sm">
               Converting agricultural rice-husk crop stubble into durable, certified food-safe tableware and premium custom-branded corporate gifts.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
-              <span className="badge-slate text-[11px]">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-medium bg-[#FCF8EF]/10 text-[#F5EDDC] border border-[#F5EDDC]/20">
                 100% BPA-Free
               </span>
-              <span className="badge-slate text-[11px]">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-medium bg-[#FCF8EF]/10 text-[#F5EDDC] border border-[#F5EDDC]/20">
                 Made in India
               </span>
             </div>
@@ -66,15 +66,15 @@ export default function Footer() {
 
           {/* Column 2: Product Collections */}
           <div className="space-y-3.5">
-            <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-[#F5EDDC] uppercase tracking-wider">
               Product Collections
             </h3>
-            <ul className="space-y-2.5 text-xs text-slate-600">
+            <ul className="space-y-2.5 text-xs text-[#F5EDDC]/85">
               {activeCategories.map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     href={`/category/${cat.slug}`}
-                    className="hover:text-brand-700 transition-colors"
+                    className="hover:text-white transition-colors duration-300"
                   >
                     {cat.name}
                   </Link>
@@ -85,22 +85,22 @@ export default function Footer() {
 
           {/* Column 3: Wholesale & Bulk Supply */}
           <div className="space-y-3.5">
-            <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-[#F5EDDC] uppercase tracking-wider">
               Wholesale &amp; Bulk Supply
             </h3>
-            <ul className="space-y-2.5 text-xs text-slate-600">
+            <ul className="space-y-2.5 text-xs text-[#F5EDDC]/85">
               {activeCategories.map((cat) => (
                 <li key={`wholesale-${cat.slug}`}>
                   <Link
                     href={`/category/${cat.slug}`}
-                    className="hover:text-brand-700 transition-colors font-medium"
+                    className="hover:text-white transition-colors duration-300 font-medium"
                   >
                     {cat.name}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/story" className="hover:text-brand-700 transition-colors">
+                <Link href="/story" className="hover:text-white transition-colors duration-300">
                   Our Story
                 </Link>
               </li>
@@ -109,37 +109,37 @@ export default function Footer() {
 
           {/* Column 4: Direct B2B Sales Desk */}
           <div className="space-y-3.5">
-            <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-[#F5EDDC] uppercase tracking-wider">
               Direct B2B Sales Desk
             </h3>
-            <div className="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+            <div className="space-y-2.5 text-xs text-[#F5EDDC]/85 leading-relaxed">
               <div className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-slate-400 flex-shrink-0 mt-0.5" />
+                <MapPin className="w-3.5 h-3.5 text-[#F5EDDC]/70 flex-shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-slate-800 block">Office Address:</strong>
+                  <strong className="text-[#F5EDDC] block">Office Address:</strong>
                   Plot no: 334, Udyog Kendra 2, Ecotech III, Greater Noida, Uttar Pradesh 201306
                 </span>
               </div>
-              <div className="pt-1.5 text-slate-700 space-y-1.5">
+              <div className="pt-1.5 text-[#F5EDDC]/90 space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                  <Mail className="w-3.5 h-3.5 text-[#F5EDDC]/70 flex-shrink-0" />
                   <span>
                     Email:{" "}
                     <a
                       href="mailto:info@greenfibre.org"
-                      className="font-bold text-slate-900 hover:text-brand-700 underline"
+                      className="font-bold text-[#F5EDDC] hover:text-white underline transition-colors duration-300"
                     >
                       info@greenfibre.org
                     </a>
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                  <Phone className="w-3.5 h-3.5 text-[#F5EDDC]/70 flex-shrink-0" />
                   <span>
                     Direct Phone:{" "}
                     <a
                       href="tel:+919217328777"
-                      className="font-bold text-slate-900 hover:text-brand-700 underline"
+                      className="font-bold text-[#F5EDDC] hover:text-white underline transition-colors duration-300"
                     >
                       +91 92173 28777
                     </a>
@@ -151,7 +151,7 @@ export default function Footer() {
                     href="https://wa.me/919217988874"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-brand-700 hover:underline"
+                    className="font-bold text-[#F5EDDC] hover:text-white underline transition-colors duration-300"
                   >
                     +91 92179 88874
                   </a>

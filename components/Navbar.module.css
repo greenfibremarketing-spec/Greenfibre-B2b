@@ -40,17 +40,17 @@
 .pill {
   width: 100%;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(252, 248, 239, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(35, 69, 47, 0.12);
+  box-shadow: 0 4px 20px -2px rgba(35, 69, 47, 0.08), 0 2px 6px -1px rgba(35, 69, 47, 0.04);
   padding: 9px 12px 9px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Left: Logo & Links */
@@ -98,12 +98,12 @@
   position: relative;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #334155;
+  color: #23452F;
   text-decoration: none;
   padding: 6px 12px;
   border-radius: 6px;
   white-space: nowrap;
-  transition: color 0.15s ease;
+  transition: color 0.3s ease;
 }
 
 .navLink::after {
@@ -113,7 +113,7 @@
   left: 12px;
   right: 12px;
   height: 2px;
-  background-color: #16a34a;
+  background-color: #23452F;
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);

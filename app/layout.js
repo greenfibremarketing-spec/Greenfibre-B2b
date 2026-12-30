@@ -8,6 +8,7 @@ import { AuthProvider } from "@/components/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { FloatingWhatsAppQuote } from "@/components/WhatsAppQuoteButton";
+import ScrollRevealInit from "@/components/ScrollRevealInit";
 
 import JsonLd from "@/components/JsonLd";
 
@@ -179,8 +180,9 @@ export default function RootLayout({ children }) {
           `}
         </Script>
       </head>
-      <body className="bg-white text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+      <body className="bg-[#F5EDDC] text-[#23452F] font-sans antialiased min-h-screen flex flex-col">
         <JsonLd data={organizationAndWebsiteSchema} />
+        <ScrollRevealInit />
         <AuthProvider>
           <QuoteProvider>
             {/* Executive B2B Navigation Header */}

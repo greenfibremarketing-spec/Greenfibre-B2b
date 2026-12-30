@@ -462,7 +462,7 @@ export function Count({ className = "" }) {
   const { count } = useQuote() || { count: 0 };
   return (
     <span
-      className={`inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 text-[10px] font-extrabold rounded-full transition-transform duration-200 leading-none ${className || "bg-brand-600 text-white"
+      className={`inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 text-[10px] font-extrabold rounded-full transition-transform duration-300 leading-none ${className || "bg-[#FF7A59] text-white"
         }`}
     >
       {count}
@@ -475,7 +475,7 @@ export function AddToQuote({ p }) {
   return (
     <Link
       href={`/products/${p.slug || ""}`}
-      className="w-full h-9 sm:h-9.5 px-3 text-xs sm:text-[13px] font-bold rounded-md transition-all duration-200 flex items-center justify-center gap-2 shadow-xs active:scale-[0.98] cursor-pointer whitespace-nowrap bg-green-600 hover:bg-green-700 text-white hover:shadow-sm"
+      className="w-full h-9 sm:h-9.5 px-3 text-xs sm:text-[13px] font-bold rounded-md transition-all duration-300 ease-out flex items-center justify-center gap-2 shadow-xs active:scale-[0.98] cursor-pointer whitespace-nowrap bg-[#23452F] hover:bg-[#2F5A3E] text-[#F5EDDC] hover:shadow-sm"
       title={`Select color & quantity for ${p.name}`}
     >
       <ShoppingBag className="w-4 h-4 flex-shrink-0" />

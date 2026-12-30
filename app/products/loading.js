@@ -3,8 +3,8 @@ export default function ProductsLoading() {
     <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-12 sm:pb-16 space-y-6">
       {/* Dynamic Page Header Skeleton */}
       <div className="space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full skeleton-shimmer-green border border-emerald-200/50 w-36 h-6">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full skeleton-shimmer-green border border-[rgba(35,69,47,0.12)] w-36 h-6">
+          <span className="w-2 h-2 rounded-full bg-[#23452F] animate-pulse" />
         </div>
         <div className="h-8 sm:h-9 w-72 sm:w-[420px] rounded-xl skeleton-shimmer" />
         <div className="h-4 w-full max-w-2xl rounded-lg skeleton-shimmer" />

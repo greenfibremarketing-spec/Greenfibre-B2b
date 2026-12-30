@@ -371,24 +371,19 @@ export default function ProductsCatalogView({
     <div className="w-full max-w-full overflow-hidden pt-3 sm:pt-6 pb-10 sm:pb-16">
       <div id="products-catalog" className="max-w-[1400px] mx-auto px-3.5 sm:px-6 lg:px-8 space-y-4 sm:space-y-6 lg:space-y-8">
 
-        {/* Dynamic Premium Green Page Header (Compact & Mobile-Optimized) */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#1b7a4b] via-[#15803d] to-[#0f5c35] text-white rounded-xl sm:rounded-2xl md:rounded-3xl px-3.5 py-3 sm:px-6 sm:py-5 md:px-8 md:py-7 lg:px-9 lg:py-8 shadow-md shadow-emerald-950/10 border border-emerald-400/30">
-          {/* Subtle Eco Ambient Radial Overlays */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(110,231,183,0.2),transparent_60%)]" />
-          <div className="pointer-events-none absolute -right-8 -top-8 sm:-right-16 sm:-top-16 h-36 sm:h-72 w-36 sm:w-72 rounded-full bg-emerald-300/20 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-12 -left-6 sm:-bottom-20 sm:-left-12 h-36 sm:h-64 w-36 sm:w-64 rounded-full bg-lime-300/15 blur-2xl" />
-
+        {/* Solid Forest Green Page Header */}
+        <div className="relative overflow-hidden bg-[#23452F] text-[#F5EDDC] rounded-xl sm:rounded-2xl md:rounded-3xl px-3.5 py-3 sm:px-6 sm:py-5 md:px-8 md:py-7 lg:px-9 lg:py-8 shadow-md border border-[rgba(35,69,47,0.12)]">
           <div className="relative z-10 max-w-3xl space-y-1.5 sm:space-y-2.5">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-white/20 text-white border border-white/30 backdrop-blur-xs shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-[#F5EDDC]/[0.12] text-[#F5EDDC] border border-[#F5EDDC]/25 shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF7A59]" />
               <span>{headerInfo.badge}</span>
             </div>
 
-            <h1 className="text-base sm:text-xl md:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-tight sm:leading-snug drop-shadow-2xs">
+            <h1 className="text-base sm:text-xl md:text-2xl lg:text-3xl font-extrabold tracking-tight text-[#F5EDDC] leading-tight sm:leading-snug">
               {headerInfo.title}
             </h1>
 
-            <p className="text-[11px] sm:text-xs md:text-sm text-emerald-50/90 leading-snug sm:leading-relaxed font-normal max-w-2xl line-clamp-2 sm:line-clamp-none">
+            <p className="text-[11px] sm:text-xs md:text-sm text-[#F5EDDC]/80 leading-snug sm:leading-relaxed font-normal max-w-2xl line-clamp-2 sm:line-clamp-none">
               {headerInfo.desc}
             </p>
           </div>

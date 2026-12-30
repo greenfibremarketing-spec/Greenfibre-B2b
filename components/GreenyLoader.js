@@ -177,7 +177,7 @@ export default function GreenyLoader({
         }`}
       >
         {/* Ambient Top Glow */}
-        <div className="absolute -top-20 sm:-top-24 left-1/2 -translate-x-1/2 w-48 sm:w-64 h-28 sm:h-36 bg-gradient-to-b from-emerald-400/25 to-transparent rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -top-20 sm:-top-24 left-1/2 -translate-x-1/2 w-48 sm:w-64 h-28 sm:h-36 bg-[#23452F]/15 rounded-full blur-2xl pointer-events-none" />
 
         {/* Top Status Pill */}
         <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[10px] sm:text-[11px] font-bold shadow-2xs mb-3.5 sm:mb-5">
@@ -191,7 +191,7 @@ export default function GreenyLoader({
         {/* Botanical 3D Center Artwork (Responsive dimensions) */}
         <div className="relative h-[140px] w-[140px] sm:h-[170px] sm:w-[170px] flex items-center justify-center my-0.5 sm:my-1">
           {/* Subtle Outer Glow Disk */}
-          <div className="absolute inset-1 sm:inset-2 rounded-full bg-gradient-to-tr from-emerald-100/60 to-emerald-50/30 animate-[greenyPulseRing_3s_ease-in-out_infinite]" />
+          <div className="absolute inset-1 sm:inset-2 rounded-full bg-[#23452F]/10 animate-[greenyPulseRing_3s_ease-in-out_infinite]" />
 
           <svg
             viewBox="0 0 190 190"
@@ -343,7 +343,7 @@ export default function GreenyLoader({
             <span
               className={`text-[10px] sm:text-[11px] font-black px-2 sm:px-2.5 py-0.5 rounded-full border shadow-2xs transition-all duration-300 ${
                 isComplete
-                  ? "bg-emerald-500 text-white border-emerald-400 scale-105"
+                  ? "bg-[#23452F] text-[#F5EDDC] border-[#23452F] scale-105"
                   : "bg-white/90 text-emerald-900 border-emerald-200/80 backdrop-blur-xs"
               }`}
             >

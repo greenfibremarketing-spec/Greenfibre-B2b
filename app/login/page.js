@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="bg-slate-100 min-h-screen lg:h-screen lg:overflow-hidden flex items-center justify-center p-0 sm:p-4 lg:p-6">
+    <div className="bg-[#F5EDDC] min-h-screen lg:h-screen lg:overflow-hidden flex items-center justify-center p-0 sm:p-4 lg:p-6">
       <h1 className="sr-only">Sign In to Green Fibre B2B Corporate Portal</h1>
       <Suspense fallback={<AuthSkeleton />}>
         <AuthForm key="signin" defaultMode="signin" />

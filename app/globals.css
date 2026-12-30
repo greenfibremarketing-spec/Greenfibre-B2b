@@ -10,21 +10,31 @@
 @layer base {
   :root {
     --font-corporate: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --gf-bg: #F5EDDC;
+    --gf-surface: #FCF8EF;
+    --gf-ink: #23452F;
+    --gf-hover: #2F5A3E;
+    --gf-border: rgba(35, 69, 47, 0.12);
+    --gf-coral: #FF7A59;
   }
 
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: #F5EDDC;
+    color: #23452F;
   }
 
   body {
-    @apply bg-white text-slate-800 font-sans antialiased min-h-screen flex flex-col;
+    background-color: #F5EDDC;
+    color: #23452F;
+    @apply font-sans antialiased min-h-screen flex flex-col;
   }
 
   ::selection {
-    background-color: #16a34a;
-    color: #ffffff;
+    background-color: #23452F;
+    color: #F5EDDC;
   }
 
   /* Clean subtle scrollbar */
@@ -73,7 +83,7 @@
 
   /* Luxury High-End B2B Buttons with Subtle Light Sheen Animation */
   .btn-primary {
-    @apply relative overflow-hidden inline-flex items-center justify-center font-semibold text-white bg-brand-600 hover:bg-brand-500 active:bg-brand-700 border border-brand-500 shadow-sm hover:shadow-md transition-all duration-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 active:scale-[0.98];
+    @apply relative overflow-hidden inline-flex items-center justify-center font-semibold text-[#F5EDDC] bg-[#23452F] hover:bg-[#2F5A3E] active:bg-[#23452F] border border-[#23452F] shadow-sm hover:shadow-md transition-all duration-300 ease-out rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#23452F]/30 focus:ring-offset-2 active:scale-[0.98];
   }
 
   .btn-primary::after {
@@ -97,44 +107,44 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center font-semibold text-slate-800 bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-300 shadow-sm hover:shadow-sm hover:border-slate-400 transition-all duration-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 active:scale-[0.98];
+    @apply inline-flex items-center justify-center font-semibold text-[#23452F] bg-[#FCF8EF] hover:bg-[#F5EDDC] active:bg-[#F5EDDC] border border-[rgba(35,69,47,0.12)] shadow-sm hover:border-[#23452F]/30 transition-all duration-300 ease-out rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#23452F]/25 focus:ring-offset-2 active:scale-[0.98];
   }
 
   .btn-light-green {
-    @apply inline-flex items-center justify-center font-semibold text-brand-800 bg-brand-100 hover:bg-brand-200 border border-brand-200 rounded-lg px-4 py-2 text-sm transition-all duration-200 active:scale-[0.98];
+    @apply inline-flex items-center justify-center font-semibold text-[#23452F] bg-[#FCF8EF] hover:bg-[#F5EDDC] border border-[rgba(35,69,47,0.12)] rounded-lg px-4 py-2 text-sm transition-all duration-300 ease-out active:scale-[0.98];
   }
 
   /* Global Unified Typography & Headings System */
   .page-title,
   .section-title {
-    @apply text-lg sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug sm:leading-tight;
+    @apply text-lg sm:text-2xl lg:text-3xl font-extrabold text-[#23452F] tracking-tight leading-snug sm:leading-tight;
   }
 
   .page-desc,
   .section-desc {
-    @apply text-[11px] sm:text-sm text-slate-500 sm:text-slate-600 max-w-2xl leading-relaxed font-normal;
+    @apply text-[11px] sm:text-sm text-[#23452F]/80 max-w-2xl leading-relaxed font-normal;
   }
 
   .section-heading-card {
-    @apply text-base sm:text-lg lg:text-xl font-bold text-slate-900 tracking-tight leading-snug;
+    @apply text-base sm:text-lg lg:text-xl font-bold text-[#23452F] tracking-tight leading-snug;
   }
 
-  /* Luxury Light-Green Badge with Micro Glow */
+  /* Luxury Badge */
   .badge-green {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-brand-50 text-brand-800 border border-brand-200 shadow-2xs;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-[#FCF8EF] text-[#23452F] border border-[rgba(35,69,47,0.12)] shadow-2xs;
   }
 
   .badge-cream {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-semibold bg-slate-50 text-slate-800 border border-slate-200 shadow-2xs;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-semibold bg-[#FCF8EF] text-[#23452F] border border-[rgba(35,69,47,0.12)] shadow-2xs;
   }
 
   .badge-slate {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200;
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-medium bg-[#FCF8EF] text-[#23452F] border border-[rgba(35,69,47,0.12)];
   }
 
-  /* Luxury Card Styles with Subtle Lift */
+  /* Luxury Card Styles with 0.3s Ease Hover */
   .luxury-card {
-    @apply bg-white border border-slate-200/90 rounded-2xl shadow-card hover:shadow-card-hover hover:border-brand-300 transition-all duration-300;
+    @apply bg-[#FCF8EF] border border-[rgba(35,69,47,0.12)] rounded-2xl shadow-card hover:shadow-card-hover hover:border-[#23452F]/30 transition-all duration-300 ease-out;
   }
 
   /* Marquee Gradient Masks */
@@ -270,6 +280,112 @@ a,
 .animate-fade-up {
   animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: transform, opacity;
+}
+
+/* Gentle one-time fade-in for sections on scroll */
+.gf-fade-section {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.gf-fade-section.gf-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Global theme palette mapping for cards, inputs, borders, and page backgrounds */
+main .bg-slate-100,
+main .bg-slate-50,
+main .bg-gray-50 {
+  background-color: #F5EDDC;
+}
+
+main .bg-white,
+main input:not([type="checkbox"]):not([type="radio"]),
+main select,
+main textarea {
+  background-color: #FCF8EF;
+}
+
+main .border-slate-200,
+main .border-slate-200\/90,
+main .border-slate-200\/80,
+main .border-slate-100,
+main .border-gray-200 {
+  border-color: rgba(35, 69, 47, 0.12);
+}
+
+main .text-slate-900,
+main .text-slate-800,
+main .text-gray-900 {
+  color: #23452F;
+}
+
+main .text-slate-700,
+main .text-slate-600,
+main .text-gray-700,
+main .text-gray-600 {
+  color: rgba(35, 69, 47, 0.85);
+}
+
+main .text-slate-500,
+main .text-slate-400,
+main .text-gray-500 {
+  color: rgba(35, 69, 47, 0.65);
+}
+
+/* Main action buttons & cards across all subpages */
+main button[type="submit"],
+main .bg-\[\#16a34a\],
+main .bg-\[\#15803d\],
+main .bg-emerald-600,
+main .bg-green-600 {
+  background-color: #23452F;
+  color: #F5EDDC;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+main button[type="submit"]:hover,
+main .bg-\[\#16a34a\]:hover,
+main .bg-\[\#15803d\]:hover,
+main .bg-emerald-600:hover,
+main .bg-green-600:hover {
+  background-color: #2F5A3E;
+}
+
+main .text-emerald-700,
+main .text-emerald-800,
+main .text-emerald-900,
+main .text-\[\#15803d\],
+main .text-\[\#1b5e3f\],
+main .text-green-700 {
+  color: #23452F;
+}
+
+main .bg-emerald-50,
+main .bg-emerald-100 {
+  background-color: #FCF8EF;
+}
+
+main .border-emerald-200,
+main .border-emerald-200\/80,
+main .border-emerald-500 {
+  border-color: rgba(35, 69, 47, 0.12);
+}
+
+/* Preserve red error messages */
+main .text-red-600,
+main .text-red-700,
+main .text-red-800 {
+  color: #b91c1c;
+}
+main .bg-red-50 {
+  background-color: #fef2f2;
+}
+main .border-red-200,
+main .border-red-400 {
+  border-color: #fecaca;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -157,7 +157,7 @@ export default function ContactClient() {
         {/* Left Column: Interactive Contact Form (7 cols) */}
         <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 md:p-10 shadow-sm relative overflow-hidden min-h-[460px] flex flex-col justify-center">
           {/* Subtle Top Accent */}
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 via-emerald-600 to-brand-500" />
+          <div className="absolute inset-x-0 top-0 h-1 bg-[#23452F]" />
 
           {loading ? (
             <div className="text-center py-14 sm:py-20 space-y-6 flex flex-col items-center justify-center animate-in fade-in duration-200">
@@ -464,9 +464,9 @@ export default function ContactClient() {
         {/* Right Column: Direct Contact Desk Cards (5 cols) */}
         <div className="lg:col-span-5 space-y-5">
           {/* Main Direct Contacts Card - Light Executive Theme */}
-          <div className="bg-gradient-to-br from-emerald-50/90 via-[#f7fcf9] to-white rounded-3xl p-6 sm:p-8 border border-emerald-200/90 shadow-sm space-y-6 relative overflow-hidden">
+          <div className="bg-[#FCF8EF] rounded-3xl p-6 sm:p-8 border border-[rgba(35,69,47,0.12)] shadow-sm space-y-6 relative overflow-hidden">
             {/* Top Emerald Accent Bar */}
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 via-emerald-600 to-brand-500" />
+            <div className="absolute inset-x-0 top-0 h-1 bg-[#23452F]" />
             <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-100/50 rounded-full blur-2xl pointer-events-none" />
 
             <div className="relative z-10 space-y-1.5">

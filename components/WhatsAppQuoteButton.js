@@ -77,8 +77,8 @@ export function FloatingWhatsAppQuote() {
       aria-label="Quick WhatsApp Quote"
       className={
         isQuotePage
-          ? "fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-30 flex items-center flex-row gap-3 pointer-events-auto select-none"
-          : "fixed bottom-4 right-4 md:bottom-6 md:right-6 z-30 flex items-center flex-row-reverse gap-3 pointer-events-auto select-none"
+          ? "whatsapp-unchanged fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-30 flex items-center flex-row gap-3 pointer-events-auto select-none"
+          : "whatsapp-unchanged fixed bottom-4 right-4 md:bottom-6 md:right-6 z-30 flex items-center flex-row-reverse gap-3 pointer-events-auto select-none"
       }
     >
       {/* Floating Action Trigger */}

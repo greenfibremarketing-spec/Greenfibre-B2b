@@ -34,7 +34,7 @@ export default async function Home() {
   return (
     <>
       <JsonLd data={itemListSchema} />
-      <div className="bg-slate-100 space-y-8 sm:space-y-10 pb-12 overflow-x-hidden w-full max-w-full">
+      <div className="bg-[#F5EDDC] space-y-8 sm:space-y-10 pb-12 overflow-x-hidden w-full max-w-full">
         {/* Full Width Redesigned Hero */}
         <section className="w-full max-w-full overflow-hidden">
           <Hero />
@@ -53,10 +53,10 @@ export default async function Home() {
             </div>
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 active:scale-95 flex-shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-[#F5EDDC] bg-[#23452F] hover:bg-[#2F5A3E] border border-[#23452F] shadow-2xs transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95 flex-shrink-0"
             >
               <span>View All</span>
-              <ArrowRight className="w-3.5 h-3.5 text-emerald-700" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#F5EDDC]" />
             </Link>
           </div>
 
@@ -64,7 +64,7 @@ export default async function Home() {
           <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-5 sm:mb-6 no-scrollbar touch-pan-x">
             <Link
               href="/products"
-              className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#15803d] text-white hover:bg-[#166534] whitespace-nowrap shadow-2xs transition-all duration-150 active:scale-95 flex-shrink-0"
+              className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#23452F] text-[#F5EDDC] hover:bg-[#2F5A3E] whitespace-nowrap shadow-2xs transition-all duration-300 ease-out active:scale-95 flex-shrink-0"
             >
               All Products
             </Link>
@@ -74,7 +74,7 @@ export default async function Home() {
                 <Link
                   key={c}
                   href={`/products?category=${encodeURIComponent(c)}`}
-                  className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-brand-500 hover:text-brand-800 hover:bg-brand-50 whitespace-nowrap shadow-2xs transition-all duration-150 hover:-translate-y-0.5 active:scale-95 flex-shrink-0"
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#FCF8EF] border border-[rgba(35,69,47,0.12)] text-[#23452F] hover:border-[#23452F]/40 hover:bg-[#F5EDDC] whitespace-nowrap shadow-2xs transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95 flex-shrink-0"
                 >
                   {c}
                 </Link>
@@ -130,38 +130,38 @@ export default async function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Left Column: Material & Insulation Specs */}
             <div className="lg:col-span-4 space-y-4">
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-brand-400 transition-all duration-300">
+              <div className="bg-[#FCF8EF] p-5 rounded-2xl border border-[rgba(35,69,47,0.12)] shadow-sm hover:shadow-md hover:border-[#23452F]/35 transition-all duration-300 ease-out">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="w-7 h-7 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs flex items-center justify-center border border-brand-200">
+                  <span className="w-7 h-7 rounded-lg bg-[#F5EDDC] text-[#23452F] font-bold text-xs flex items-center justify-center border border-[rgba(35,69,47,0.12)]">
                     01
                   </span>
-                  <h3 className="text-sm font-bold text-slate-900">Rice Husk and Bamboo Fibre</h3>
+                  <h3 className="text-sm font-bold text-[#23452F]">Rice Husk and Bamboo Fibre</h3>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#23452F]/80 leading-relaxed">
                   Natural fibre shell with a soft, speckled finish.
                 </p>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-brand-400 transition-all duration-300">
+              <div className="bg-[#FCF8EF] p-5 rounded-2xl border border-[rgba(35,69,47,0.12)] shadow-sm hover:shadow-md hover:border-[#23452F]/35 transition-all duration-300 ease-out">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="w-7 h-7 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs flex items-center justify-center border border-brand-200">
+                  <span className="w-7 h-7 rounded-lg bg-[#F5EDDC] text-[#23452F] font-bold text-xs flex items-center justify-center border border-[rgba(35,69,47,0.12)]">
                     02
                   </span>
-                  <h3 className="text-sm font-bold text-slate-900">Double-Wall Body</h3>
+                  <h3 className="text-sm font-bold text-[#23452F]">Double-Wall Body</h3>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#23452F]/80 leading-relaxed">
                   Built to keep drinks hot or cold for longer.
                 </p>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-brand-400 transition-all duration-300">
+              <div className="bg-[#FCF8EF] p-5 rounded-2xl border border-[rgba(35,69,47,0.12)] shadow-sm hover:shadow-md hover:border-[#23452F]/35 transition-all duration-300 ease-out">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="w-7 h-7 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs flex items-center justify-center border border-brand-200">
+                  <span className="w-7 h-7 rounded-lg bg-[#F5EDDC] text-[#23452F] font-bold text-xs flex items-center justify-center border border-[rgba(35,69,47,0.12)]">
                     03
                   </span>
-                  <h3 className="text-sm font-bold text-slate-900">Made for Daily Drinks</h3>
+                  <h3 className="text-sm font-bold text-[#23452F]">Made for Daily Drinks</h3>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#23452F]/80 leading-relaxed">
                   Suits tea, coffee and water at home, in the office or on the move.
                 </p>
               </div>
@@ -177,36 +177,36 @@ export default async function Home() {
 
             {/* Right Column: Laser Branding & Packaging */}
             <div className="lg:col-span-4 space-y-4">
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-brand-400 transition-all duration-300">
+              <div className="bg-[#FCF8EF] p-5 rounded-2xl border border-[rgba(35,69,47,0.12)] shadow-sm hover:shadow-md hover:border-[#23452F]/35 transition-all duration-300 ease-out">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="w-7 h-7 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs flex items-center justify-center border border-brand-200">
+                  <span className="w-7 h-7 rounded-lg bg-[#F5EDDC] text-[#23452F] font-bold text-xs flex items-center justify-center border border-[rgba(35,69,47,0.12)]">
                     04
                   </span>
-                  <h3 className="text-sm font-bold text-slate-900">Laser Engraving</h3>
+                  <h3 className="text-sm font-bold text-[#23452F]">Laser Engraving</h3>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#23452F]/80 leading-relaxed">
                   Your logo or employee names engraved on the bottle.
                 </p>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-brand-400 transition-all duration-300">
+              <div className="bg-[#FCF8EF] p-5 rounded-2xl border border-[rgba(35,69,47,0.12)] shadow-sm hover:shadow-md hover:border-[#23452F]/35 transition-all duration-300 ease-out">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="w-7 h-7 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs flex items-center justify-center border border-brand-200">
+                  <span className="w-7 h-7 rounded-lg bg-[#F5EDDC] text-[#23452F] font-bold text-xs flex items-center justify-center border border-[rgba(35,69,47,0.12)]">
                     05
                   </span>
-                  <h3 className="text-sm font-bold text-slate-900">Silicone-Sealed Cap</h3>
+                  <h3 className="text-sm font-bold text-[#23452F]">Silicone-Sealed Cap</h3>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#23452F]/80 leading-relaxed">
                   A screw cap with a silicone seal and a carry loop.
                 </p>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-brand-400 transition-all duration-300">
+              <div className="bg-[#FCF8EF] p-5 rounded-2xl border border-[rgba(35,69,47,0.12)] shadow-sm hover:shadow-md hover:border-[#23452F]/35 transition-all duration-300 ease-out">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="w-7 h-7 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs flex items-center justify-center border border-brand-200">
+                  <span className="w-7 h-7 rounded-lg bg-[#F5EDDC] text-[#23452F] font-bold text-xs flex items-center justify-center border border-[rgba(35,69,47,0.12)]">
                     06
                   </span>
-                  <h3 className="text-sm font-bold text-slate-900">Gift Box and Bulk Orders</h3>
+                  <h3 className="text-sm font-bold text-[#23452F]">Gift Box and Bulk Orders</h3>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Packed in a gift box for corporate orders. Send us your quantity and logo on WhatsApp.

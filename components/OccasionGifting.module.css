@@ -6,8 +6,8 @@
 }
 
 .section {
-  background-color: #f7f6f2;
-  color: #121a15;
+  background-color: #F5EDDC;
+  color: #23452F;
   width: 100%;
 }
 
@@ -153,8 +153,8 @@
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 2px;
-  background-color: #f7f6f2;
-  color: #121a15;
+  background-color: #FCF8EF;
+  color: #23452F;
   z-index: 1;
 }
 
@@ -162,7 +162,7 @@
   position: relative;
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 1px solid #dcdad2;
+  border-top: 1px solid rgba(35, 69, 47, 0.12);
 }
 
 .cardContent::after {
@@ -172,7 +172,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background-color: #121a15;
+  background-color: #23452F;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -199,19 +199,19 @@
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #121a15;
+  color: #23452F;
   line-height: 1.25;
 }
 
 .cardArrow {
   font-size: 15px;
-  color: #5c655f;
+  color: rgba(35, 69, 47, 0.7);
   transition: transform 0.3s ease, color 0.3s ease;
 }
 
 .card:hover .cardArrow {
   transform: translateX(4px);
-  color: #0f5a3a;
+  color: #2F5A3E;
 }
 
 .cardDetails {
@@ -221,7 +221,7 @@
 
 .cardDesc {
   font-size: 13.5px;
-  color: #5c655f;
+  color: rgba(35, 69, 47, 0.78);
   line-height: 1.6;
   margin: 0;
 }

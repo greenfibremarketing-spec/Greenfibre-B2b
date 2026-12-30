@@ -568,7 +568,7 @@ export default function StoryPage() {
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden bg-white border border-slate-200/90 hover:border-emerald-300/80 rounded-3xl py-16 sm:py-24 lg:py-28 px-6 sm:px-12 lg:px-16 text-center shadow-[0_4px_30px_rgba(0,0,0,0.05)] transition-all flex flex-col items-center justify-center min-h-[440px] sm:min-h-[500px]">
           {/* Top Emerald Brand Accent Bar */}
-          <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-400 via-brand-600 to-emerald-400" />
+          <div className="absolute inset-x-0 top-0 h-1.5 bg-[#23452F]" />
 
           {/* Subtle Background Glow Spheres */}
           <div className="absolute left-1/2 -top-32 -translate-x-1/2 w-[500px] h-64 bg-emerald-50/70 rounded-full blur-3xl pointer-events-none" />

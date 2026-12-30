@@ -103,7 +103,7 @@ export default function UserNav() {
         {/* Display User Name & Company — hidden on mobile, visible sm+ */}
         <div className="hidden sm:flex flex-col text-left min-w-0 max-w-[120px] sm:max-w-[160px]">
           <span className="text-xs font-bold text-slate-900 truncate leading-tight flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#23452F] flex-shrink-0" />
             <span className="truncate">{displayName}</span>
           </span>
           <span className="text-[10px] text-slate-500 truncate">

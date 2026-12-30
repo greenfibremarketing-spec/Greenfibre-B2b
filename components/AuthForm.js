@@ -306,7 +306,7 @@ export default function AuthForm() {
 
   return (
     <div className="w-full min-h-[100dvh] lg:min-h-0 lg:h-full flex items-center justify-center p-2.5 sm:p-4 lg:p-4 xl:p-6">
-      <div className="w-full max-w-5xl bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl shadow-xl lg:shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative my-auto lg:h-[min(630px,calc(100vh-2.5rem))]">
+      <div className="w-full max-w-5xl bg-[#FCF8EF] border border-[rgba(35,69,47,0.12)] rounded-2xl sm:rounded-3xl shadow-xl lg:shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative my-auto lg:h-[min(630px,calc(100vh-2.5rem))]">
         {/* Top Active Progress Bar during Loading */}
         {isLoading && (
           <div className="absolute top-0 left-0 right-0 h-1 bg-emerald-200 overflow-hidden z-50">
@@ -410,7 +410,7 @@ export default function AuthForm() {
         {/* ============================================================ */}
         {/* RIGHT COLUMN: Google + Email OTP Sign In / Business Profile  */}
         {/* ============================================================ */}
-        <div className="lg:col-span-7 p-4 sm:p-6 lg:p-8 flex flex-col justify-center bg-white overflow-y-auto max-h-full no-scrollbar">
+        <div className="lg:col-span-7 p-4 sm:p-6 lg:p-8 flex flex-col justify-center bg-[#FCF8EF] overflow-y-auto max-h-full no-scrollbar">
           <div className="w-full max-w-md mx-auto my-auto">
             {/* Feedback Alerts */}
             {errorMessage && (
@@ -518,7 +518,7 @@ export default function AuthForm() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full py-2.5 px-4 bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 px-4 bg-[#23452F] hover:bg-[#2F5A3E] text-[#F5EDDC] font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all duration-300 ease-out flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {isLoading ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -574,7 +574,7 @@ export default function AuthForm() {
                     <button
                       type="button"
                       onClick={() => router.push(redirectTarget)}
-                      className="flex-1 py-2.5 px-4 bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="flex-1 py-2.5 px-4 bg-[#23452F] hover:bg-[#2F5A3E] text-[#F5EDDC] font-bold text-xs sm:text-sm rounded-xl shadow-sm transition-all duration-300 ease-out flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <span>Continue</span>
                       <ArrowRight className="w-4 h-4" />
@@ -656,7 +656,7 @@ export default function AuthForm() {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full py-3 px-4 bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md hover:shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 px-4 bg-[#23452F] hover:bg-[#2F5A3E] text-[#F5EDDC] font-bold text-xs sm:text-sm rounded-xl shadow-md hover:shadow-lg transition-all duration-300 ease-out active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {isLoading ? (
                         <>
@@ -712,7 +712,7 @@ export default function AuthForm() {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full py-3 px-4 bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 px-4 bg-[#23452F] hover:bg-[#2F5A3E] text-[#F5EDDC] font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all duration-300 ease-out flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {isLoading ? (
                         <>
