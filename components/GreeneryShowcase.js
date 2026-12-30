@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Leaf } from "lucide-react";
+import { optimizeImageUrl, getImageSrcSet } from "@/lib/imageOptimization";
+
+const DINING_SET_IMAGE =
+  "https://res.cloudinary.com/dsebrpcyz/image/upload/v1790683973/Eco-Dining_set-8_v0ygzy.webp";
+const PLANTER_CUPS_IMAGE =
+  "https://res.cloudinary.com/dsebrpcyz/image/upload/v1790857481/Eco-Friendly_Ribbed_Pots_with_Plants_and_Peat_Discs_eci3q7.webp";
 
 const USE_CASES = [
   {
@@ -61,16 +66,16 @@ export default function GreeneryShowcase() {
   };
 
   return (
-    <div className="max-w-[1180px] mx-auto py-[44px] px-[18px] min-[860px]:py-[64px] min-[860px]:px-[24px]">
+    <div className="w-full py-6 sm:py-10">
       {/* 1) Top Area: 2 Columns */}
-      <div className="grid grid-cols-1 min-[860px]:grid-cols-[1fr_1.15fr] gap-10 items-center">
+      <div className="grid grid-cols-1 min-[860px]:grid-cols-[1fr_1.15fr] gap-8 lg:gap-12 items-center">
         {/* LEFT COLUMN */}
         <div className="space-y-6">
-          <div className="space-y-3">
-            <h2 className="section-title text-slate-900">
+          <div className="space-y-3.5">
+            <h2 className="text-[clamp(1.85rem,3.6vw,3rem)] font-extrabold text-slate-900 tracking-[-0.025em] leading-[1.1]">
               Tableware for everyday use
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 max-w-[44ch] leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 max-w-[46ch] leading-relaxed">
               Plain, natural tableware for the places you eat every day. Plates, bowls, cups and cutlery with a soft, earthy finish that suits any table.
             </p>
           </div>
@@ -127,36 +132,59 @@ export default function GreeneryShowcase() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN ("stage") */}
-        <div className="relative pt-4 min-[860px]:pt-0">
-          <div className="relative rounded-[32px] p-5 sm:p-[28px] min-h-[380px] sm:min-h-[440px] min-[860px]:min-h-[480px] bg-[#0f5132] flex items-center justify-center shadow-md">
-            {/* White pill tag at top-right inside stage */}
-            <div className="absolute top-4 right-4 sm:top-6 sm:right-6 bg-white text-slate-800 text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full shadow-sm z-10">
-              Natural fibre tableware
-            </div>
+        {/* RIGHT COLUMN ("Premium Editorial Bento Gallery") */}
+        <div className="w-full">
+          <div className="bg-white p-2.5 sm:p-3.5 rounded-[28px] shadow-[0_20px_50px_-12px_rgba(15,23,42,0.10)] border border-slate-200/80">
+            <div className="grid grid-cols-[1.55fr_1fr] gap-2.5 sm:gap-3.5 items-stretch">
+              {/* Left: Full 1:1 Dining Set Box Image (zero cropping) */}
+              <div className="relative aspect-square rounded-[20px] overflow-hidden bg-slate-50 group">
+                <img
+                  src={optimizeImageUrl(DINING_SET_IMAGE, { width: 640, quality: "auto", format: "auto" })}
+                  srcSet={getImageSrcSet(DINING_SET_IMAGE, [320, 480, 640, 840])}
+                  sizes="(max-width: 640px) 60vw, 380px"
+                  alt="Natural fibre tableware box set"
+                  width={380}
+                  height={380}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 via-black/10 to-transparent pointer-events-none" />
+                <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 bg-white/92 backdrop-blur-md text-slate-900 text-[10px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 rounded-full shadow-sm border border-white/70">
+                  Natural fibre tableware
+                </div>
+              </div>
 
-            {/* Main tableware box-set image, full width, square, object-fit cover, border-radius 22px */}
-            <div className="relative w-full aspect-square rounded-[22px] overflow-hidden shadow-inner">
-              <Image
-                src="https://res.cloudinary.com/dsebrpcyz/image/upload/v1790683973/Eco-Dining_set-8_v0ygzy.webp"
-                alt="Natural fibre tableware box set"
-                fill
-                sizes="(max-width: 860px) 100vw, 550px"
-                className="object-cover"
-                loading="lazy"
-              />
-            </div>
+              {/* Right: Stacked Planter/Cups 1:1 Image + Sleek Emerald Accent Card */}
+              <div className="flex flex-col gap-2.5 sm:gap-3.5">
+                <div className="relative aspect-square rounded-[20px] overflow-hidden bg-slate-50 group">
+                  <img
+                    src={optimizeImageUrl(PLANTER_CUPS_IMAGE, { width: 360, quality: "auto", format: "auto" })}
+                    srcSet={getImageSrcSet(PLANTER_CUPS_IMAGE, [180, 280, 380])}
+                    sizes="(max-width: 640px) 35vw, 240px"
+                    alt="Rice husk and bamboo fibre cups and planters"
+                    width={240}
+                    height={240}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
 
-            {/* Rice husk planter/cups smaller square tile overlapping bottom-left corner */}
-            <div className="absolute -left-2 -bottom-2 min-[860px]:-left-7 min-[860px]:-bottom-7 w-[34%] aspect-square rounded-[20px] overflow-hidden border-[6px] border-slate-100 shadow-xl z-20">
-              <Image
-                src="https://res.cloudinary.com/dsebrpcyz/image/upload/v1790857481/Eco-Friendly_Ribbed_Pots_with_Plants_and_Peat_Discs_eci3q7.webp"
-                alt="Rice husk and bamboo fibre cups and planters"
-                fill
-                sizes="(max-width: 860px) 130px, 200px"
-                className="object-cover"
-                loading="lazy"
-              />
+                <div className="flex-1 rounded-[20px] bg-brand-50 border border-brand-200/80 text-slate-900 p-3 sm:p-4 flex flex-col justify-between">
+                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center">
+                    <Leaf className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-700" />
+                  </div>
+                  <div className="space-y-0.5 pt-2">
+                    <div className="text-[11px] sm:text-xs font-bold tracking-tight text-slate-900 leading-snug">
+                      Rice Husk &amp; Bamboo
+                    </div>
+                    <div className="text-[10px] sm:text-[11px] text-slate-600 leading-tight">
+                      Soft, earthy finish
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

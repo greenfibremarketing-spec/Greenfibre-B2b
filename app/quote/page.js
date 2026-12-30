@@ -80,6 +80,31 @@ export default function QuotePage() {
 
   const [hasGstin, setHasGstin] = useState(false);
 
+  // Restore quote form details after returning from login redirect
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem("gf_quote_form_v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed?.formData && typeof parsed.formData === "object") {
+          setFormData((prev) => ({ ...prev, ...parsed.formData }));
+        }
+        if (typeof parsed?.hasGstin === "boolean") {
+          setHasGstin(parsed.hasGstin);
+        }
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        "gf_quote_form_v1",
+        JSON.stringify({ formData, hasGstin })
+      );
+    } catch {}
+  }, [formData, hasGstin]);
+
   const [fieldErrors, setFieldErrors] = useState({
     name: "", company: "", email: "", phone: "", city: "", pin: "", gstin: ""
   });
@@ -189,11 +214,11 @@ export default function QuotePage() {
       billCard.style.setProperty("--fs-bill", "14px");
     }
 
-    // 3. Form Card: Scaled to clean ~20% compact size with comfortable breathing room
+    // 3. Form Card: Match Bill Card 14px scale
     const formCard = formCardRef.current;
     if (formCard) {
       formCard.classList.remove("compact-form");
-      formCard.style.setProperty("--fs-form", "11.5px");
+      formCard.style.setProperty("--fs-form", "14px");
     }
   };
 
@@ -319,7 +344,7 @@ export default function QuotePage() {
       setFormData((prev) => ({
         ...prev,
         name: prev.name || user.fullName || user.full_name || "",
-        company: prev.company || user.companyName || "",
+        company: prev.company || "",
         email: prev.email || user.email || "",
         phone: prev.phone || user.phone || "",
         buyerType: prev.buyerType || user.businessType || "Corporate gifting and new joinee welcome kits",
@@ -794,7 +819,7 @@ export default function QuotePage() {
   const renderTotalsContent = (mode = "side") => (
     <div className="bill-totals-block w-full space-y-[0.25em]">
       <div className="bill-totals-row flex items-center justify-between text-[0.9em] text-slate-600">
-        <span>Catalog gross ({totalUnitsCount} units)</span>
+        <span>Catalog price incl. GST ({totalUnitsCount} units)</span>
         <span className="font-medium text-slate-800">₹{Number(totalGross || 0).toLocaleString("en-IN")}</span>
       </div>
 
@@ -813,12 +838,17 @@ export default function QuotePage() {
       )}
 
       <div className="bill-totals-row flex items-center justify-between pt-[0.25em] min-[861px]:pt-[9px] min-[861px]:pb-[9px] border-t border-slate-200 text-[0.95em] font-bold text-slate-900">
-        <span>Taxable value</span>
-        <span className="font-extrabold text-[1.05em]">₹{(estimatedTotal || 0).toLocaleString("en-IN")}</span>
+        <span>Total after discount (incl. GST)</span>
+        <span className="font-extrabold text-[1.05em]">₹{Number(totalWithGST || 0).toLocaleString("en-IN")}</span>
+      </div>
+
+      <div className="bill-totals-row flex items-center justify-between text-[0.88em] min-[861px]:text-[0.92em] text-slate-600">
+        <span>Taxable value (excl. GST)</span>
+        <span className="font-medium text-slate-800">₹{(estimatedTotal || 0).toLocaleString("en-IN")}</span>
       </div>
 
       <div className="bill-totals-row flex items-center justify-between text-[0.88em] min-[861px]:text-[0.92em] min-[861px]:py-[9px] text-slate-600">
-        <span>GST @ 18% (included in price)</span>
+        <span>GST @ 18% (included)</span>
         <span className="font-medium text-slate-700">₹{Number(estimatedGST || 0).toLocaleString("en-IN")}</span>
       </div>
 
@@ -833,25 +863,25 @@ export default function QuotePage() {
         </div>
       </div>
 
-      {/* ITC BANNER / GST Benefit Card (Mobile Animated Celebration / Desktop Fallback) */}
-      <GstBenefitCard
-        verified={Boolean(quoteTax.isGstValid)}
-        gst={estimatedGST}
-        total={totalWithGST}
-        legalName={gstinLive.data?.legalName || gstinLive.data?.tradeName}
-        desktopFallback={
-          <div className="bill-itc-banner relative overflow-hidden bg-emerald-50/70 rounded-[0.8em] border border-emerald-200/80 p-[0.65em] shadow-2xs mt-[0.35em] text-[0.85rem]">
-            <div className="flex items-center gap-[0.4em] text-slate-700">
-              <Info className="w-[1.1em] h-[1.1em] text-emerald-700 flex-shrink-0" />
-              <span className="font-medium">
-                {quoteTax.isGstValid
-                  ? `Input tax credit of ₹${Number(estimatedGST || 0).toLocaleString("en-IN")} is available against your GSTIN.`
-                  : `GST of ₹${Number(estimatedGST || 0).toLocaleString("en-IN")} is included in the price. Input tax credit requires a valid GSTIN.`}
-              </span>
+      {/* ITC BANNER / GST Benefit Card (hidden when user has no GSTIN) */}
+      {hasGstin && (
+        <GstBenefitCard
+          verified={Boolean(quoteTax.isGstValid)}
+          gst={estimatedGST}
+          total={totalWithGST}
+          legalName={gstinLive.data?.legalName || gstinLive.data?.tradeName}
+          desktopFallback={
+            <div className="bill-itc-banner relative overflow-hidden bg-emerald-50/70 rounded-[0.8em] border border-emerald-200/80 p-[0.65em] shadow-2xs mt-[0.35em] text-[0.85rem]">
+              <div className="flex items-start gap-[0.4em] text-slate-700">
+                <Info className="w-[1.1em] h-[1.1em] text-emerald-700 flex-shrink-0 mt-[0.15em]" />
+                <span className="font-medium leading-snug">
+                  GST of ₹{Number(estimatedGST || 0).toLocaleString("en-IN")} is included in the price. Adding a GSTIN shows it on your invoice. Input tax credit depends on eligibility and is generally not available on gifts.
+                </span>
+              </div>
             </div>
-          </div>
-        }
-      />
+          }
+        />
+      )}
 
       {/* Savings and Download PDF */}
       {mode === "standard" ? (
@@ -941,13 +971,8 @@ export default function QuotePage() {
                     {idx + 1}
                   </td>
                   <td className="py-[0.6em] min-[861px]:py-[15px] px-[0.6em] align-middle leading-[1.5]">
-                    {/* Line 1: [42% off] in front of name + item name (bold) + optional Add-on badge */}
+                    {/* Line 1: item name (bold, left-aligned) + Primary / Add-on badge */}
                     <div className="flex items-center gap-[0.4em] leading-snug">
-                      {item.discountPct > 0 && (
-                        <span className="text-[0.72em] font-extrabold text-[#15803d] bg-emerald-50 px-[0.4em] py-[0.08em] rounded border border-emerald-200/80 whitespace-nowrap flex-shrink-0">
-                          {item.discountPct}% off
-                        </span>
-                      )}
                       <span className="font-bold text-slate-900 text-[0.95em] truncate" title={item.name}>
                         {item.name}
                       </span>
@@ -1055,7 +1080,7 @@ export default function QuotePage() {
           const rate = item.unitPrice || item.price || item.mrp;
           return (
             <div key={`mobile-${item.key}`} className="py-[0.7em] space-y-[0.45em]">
-              {/* Row 1 (full width): item name + discount badge (shown instead of Primary on mobile) */}
+              {/* Row 1 (full width): item name + Primary / Add-on tag */}
               <div>
                 <div className="flex items-center gap-[0.4em] leading-snug">
                   <span className="font-bold text-slate-900 text-[0.98em] truncate">
@@ -1065,14 +1090,9 @@ export default function QuotePage() {
                     <span className="text-[0.7em] font-bold px-[0.35em] py-[0.05em] bg-emerald-50 text-emerald-700 border border-emerald-200/70 rounded whitespace-nowrap flex-shrink-0">
                       Add-on
                     </span>
-                  ) : item.discountPct > 0 ? (
-                    <span className="text-[0.72em] font-extrabold text-[#15803d] bg-emerald-50 px-[0.4em] py-[0.08em] rounded border border-emerald-200/80 whitespace-nowrap flex-shrink-0">
-                      {item.discountPct}% off
-                    </span>
-                  ) : null}
-                  {isAddon && item.discountPct > 0 && (
-                    <span className="text-[0.72em] font-extrabold text-[#15803d] bg-emerald-50 px-[0.4em] py-[0.08em] rounded border border-emerald-200/80 whitespace-nowrap flex-shrink-0">
-                      {item.discountPct}% off
+                  ) : (
+                    <span className="text-[0.7em] font-medium px-[0.35em] py-[0.05em] bg-slate-100 text-slate-500 border border-slate-200 rounded whitespace-nowrap flex-shrink-0">
+                      Primary
                     </span>
                   )}
                 </div>
@@ -1173,8 +1193,9 @@ export default function QuotePage() {
         }
         @media (min-width: 901px) {
           aside[aria-label="Quick WhatsApp Quote"] {
-            bottom: 0.75rem !important;
-            right: 1.25rem !important;
+            bottom: 1rem !important;
+            left: 1.25rem !important;
+            right: auto !important;
             z-index: 30 !important;
           }
 
@@ -1209,23 +1230,29 @@ export default function QuotePage() {
             position: sticky;
             top: calc(var(--hdr, 80px) + 16px);
             align-self: flex-start;
-            height: auto !important;
+            max-height: calc(100vh - var(--hdr, 80px) - 24px);
             max-height: calc(100dvh - var(--hdr, 80px) - 24px);
-            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden !important;
+          }
+          .form-fields-area {
+            overflow-y: auto !important;
+            flex: 1 1 auto !important;
+            min-height: 0;
+            padding-right: 4px;
             scrollbar-width: thin;
             scrollbar-color: #cbd5e1 transparent;
           }
-          .quote-form-card::-webkit-scrollbar {
+          .form-fields-area::-webkit-scrollbar {
             width: 4px;
           }
-          .quote-form-card::-webkit-scrollbar-thumb {
+          .form-fields-area::-webkit-scrollbar-track {
+            background: transparent;
+          }
+          .form-fields-area::-webkit-scrollbar-thumb {
             background-color: #cbd5e1;
             border-radius: 9999px;
-          }
-          .form-fields-area {
-            overflow-y: visible !important;
-            flex: none !important;
-            height: auto !important;
           }
         }
 
@@ -1325,7 +1352,7 @@ export default function QuotePage() {
       {/* Main Container: Fixed-height workspace on desktop, natural scroll on mobile */}
       <div
         ref={workspaceRef}
-        className="quote-workspace-container w-full max-w-[1240px] xl:max-w-[1360px] mx-auto px-[0.8em] sm:px-[1.5em] lg:px-[2em] xl:px-[2.5em] my-0 min-[901px]:my-3 pb-[5.5em] min-[901px]:pb-8 box-border"
+        className="quote-workspace-container w-full max-w-[1240px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 my-0 min-[901px]:my-4 pb-24 min-[901px]:pb-24 box-border"
       >
         {/* Premium Leaf Loader displayed on top during quote submission */}
         <GreenyLoader
@@ -1334,8 +1361,8 @@ export default function QuotePage() {
           title="Processing Wholesale Quotation"
         />
 
-        {/* Two-column grid on desktop (responsive split based on item count, min-height: 0) */}
-        <div className={`quote-workspace-grid grid grid-cols-1 ${lineItems.length >= 4 ? "min-[1024px]:grid-cols-[1.52fr_1fr]" : "min-[901px]:grid-cols-[1.25fr_1fr]"} gap-[1.1em] lg:gap-[1.4em] xl:gap-[1.8em]`}>
+        {/* Two-column grid on desktop (responsive split based on item count, top-aligned) */}
+        <div className={`quote-workspace-grid grid grid-cols-1 items-start ${lineItems.length >= 4 ? "min-[1024px]:grid-cols-[1.52fr_1fr]" : "min-[901px]:grid-cols-[1.25fr_1fr]"} gap-4 sm:gap-6`}>
           <MobileQuoteStepFlow
             totalWithGst={totalWithGST}
             itemCount={items.length}
@@ -1470,19 +1497,19 @@ export default function QuotePage() {
           {/* ── Right Card: Details Form ──────────────────────────────────── */}
           <div
             ref={formCardRef}
-            style={{ fontSize: "var(--fs-form, 11.5px)" }}
-            className="quote-form-card bg-white border border-slate-200/90 rounded-[1em] sm:rounded-[1.2em] p-[1em] sm:p-[1.25em] xl:p-[1.5em] shadow-none flex flex-col min-h-0"
+            style={{ fontSize: "var(--fs-form, 14px)" }}
+            className="quote-form-card bg-white border border-slate-200/90 rounded-[1em] sm:rounded-[1.2em] p-[1.1em] sm:py-[1.4em] sm:px-[1.4em] min-[861px]:p-[34px] shadow-none flex flex-col min-h-0"
           >
-            {/* Header row: Numbered circle + title with id="details" (flex: none) */}
+            {/* Header row: Numbered circle + title with id="details" matching left panel */}
             <div
               id="details"
-              className="scroll-mt-4 flex-none flex-shrink-0 flex items-center justify-between pb-[0.65em] border-b border-slate-100 min-h-[2.2em] mb-[0.65em]"
+              className="scroll-mt-4 flex-none flex-shrink-0 flex items-center justify-between pb-[0.95em] border-b border-slate-100 min-h-[2.8em] mb-[0.95em]"
             >
               <div className="flex items-center gap-[0.5em]">
                 <span className="w-[1.6em] h-[1.6em] rounded-full bg-[#1b5e3f] text-white flex items-center justify-center text-[0.8em] font-bold flex-shrink-0">
                   2
                 </span>
-                <h3 className="font-bold text-slate-900 text-[1.15em] tracking-tight">
+                <h3 className="font-bold text-slate-900 text-[1.2em] tracking-tight">
                   Your Details
                 </h3>
               </div>
@@ -1494,16 +1521,16 @@ export default function QuotePage() {
               )}
             </div>
 
-            {/* Login banner for logged-out users (flex: none) */}
+            {/* Login banner for logged-out users */}
             {(!isAuthenticated && !user) && (
-              <div className="flex-none flex-shrink-0 p-[0.6em] mb-[0.65em] bg-emerald-50/80 border border-emerald-200/90 rounded-[0.55em] flex items-center justify-between gap-[0.8em] text-[0.85em]">
-                <div className="flex items-center gap-[0.5em]">
+              <div className="flex-none flex-shrink-0 p-3 mb-4 bg-emerald-50/60 border border-emerald-200/80 rounded-lg flex items-center justify-between gap-3 text-[0.88em]">
+                <div className="flex items-center gap-2">
                   <Lock className="w-[1.1em] h-[1.1em] text-emerald-800 flex-shrink-0" />
                   <span className="text-slate-700 font-medium">Login to lock in your factory wholesale rate</span>
                 </div>
                 <Link
                   href="/login?redirect=/quote"
-                  className="text-emerald-800 font-bold hover:underline whitespace-nowrap text-[0.85em]"
+                  className="inline-flex items-center gap-[0.3em] text-[0.85em] font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300/80 px-[0.75em] py-[0.35em] rounded-[0.5em] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Login →
                 </Link>
@@ -1511,14 +1538,14 @@ export default function QuotePage() {
             )}
 
             <form id="quote-details-form" onSubmit={handleSubmit} noValidate className="flex flex-col flex-1 min-h-0">
-              {/* Form Fields Area (comfortable breathing room) */}
+              {/* Form Fields Area (consistent 16px/24px spacing) */}
               <div
                 ref={formFieldsAreaRef}
-                className="form-fields-area space-y-[0.55em]"
+                className="form-fields-area space-y-4"
               >
                 {/* 6) Mobile Sticky Total Line (<= 900px) */}
-                <div className="min-[901px]:hidden sticky top-0 z-20 -mx-[0.4em] px-[0.6em] py-[0.45em] bg-white/95 backdrop-blur-md border-b border-emerald-100 flex items-center justify-between shadow-2xs mb-[0.4em] rounded-[0.5em]">
-                  <div className="flex items-center gap-[0.4em] text-[0.85em] font-semibold text-slate-700">
+                <div className="min-[901px]:hidden sticky top-0 z-20 -mx-[0.4em] px-[0.6em] py-[0.45em] bg-white/95 backdrop-blur-md border-b border-emerald-100 flex items-center justify-between shadow-2xs mb-4 rounded-[0.5em]">
+                  <div className="flex items-center gap-2 text-[0.85em] font-semibold text-slate-700">
                     <span className="w-2 h-2 rounded-full bg-[#16a34a]" />
                     <span>Total (Incl. GST):</span>
                   </div>
@@ -1527,37 +1554,35 @@ export default function QuotePage() {
                   </div>
                 </div>
 
-                {/* 1) GST TOGGLE (top of "Your Details", above "Your name") */}
-                <div className="mb-[0.4em]">
-                  <div className="bg-slate-100 p-[0.2em] rounded-[0.65em] flex items-center gap-[0.2em] border border-slate-200">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setHasGstin(true);
-                        if (!formData.gstin && user?.gstin) {
-                          setFormData((prev) => ({ ...prev, gstin: user.gstin }));
-                        }
-                      }}
-                      className={`flex-1 py-[0.42em] px-[0.7em] text-[0.85em] font-semibold rounded-[0.5em] transition-all text-center cursor-pointer ${
-                        hasGstin
-                          ? "bg-white text-[#1b5e3f] shadow-2xs border border-emerald-300 font-bold"
-                          : "text-slate-600 hover:text-slate-900 border border-transparent"
-                      }`}
-                    >
-                      I have a GSTIN
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setHasGstin(false)}
-                      className={`flex-1 py-[0.42em] px-[0.7em] text-[0.85em] font-semibold rounded-[0.5em] transition-all text-center cursor-pointer ${
-                        !hasGstin
-                          ? "bg-white text-slate-900 shadow-2xs border border-slate-200 font-bold"
-                          : "text-slate-600 hover:text-slate-900 border border-transparent"
-                      }`}
-                    >
-                      I don&apos;t have a GSTIN
-                    </button>
-                  </div>
+                {/* 1) GST TOGGLE (styled like "+ Add more products" buttons) */}
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHasGstin(true);
+                      if (!formData.gstin && user?.gstin) {
+                        setFormData((prev) => ({ ...prev, gstin: user.gstin }));
+                      }
+                    }}
+                    className={`flex-1 inline-flex items-center justify-center text-[0.85em] px-[0.75em] py-[0.45em] rounded-[0.5em] border transition-colors cursor-pointer ${
+                      hasGstin
+                        ? "font-bold text-emerald-900 bg-emerald-100 border-emerald-500"
+                        : "font-semibold text-slate-600 bg-white hover:bg-slate-50 border-slate-200"
+                    }`}
+                  >
+                    I have a GSTIN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHasGstin(false)}
+                    className={`flex-1 inline-flex items-center justify-center text-[0.85em] px-[0.75em] py-[0.45em] rounded-[0.5em] border transition-colors cursor-pointer ${
+                      !hasGstin
+                        ? "font-bold text-emerald-900 bg-emerald-100 border-emerald-500"
+                        : "font-semibold text-slate-600 bg-white hover:bg-slate-50 border-slate-200"
+                    }`}
+                  >
+                    I don&apos;t have a GSTIN
+                  </button>
                 </div>
 
                 {/* 2) WHEN "I have a GSTIN" IS SELECTED: GSTIN * field with live validation & info chips */}
@@ -1604,10 +1629,15 @@ export default function QuotePage() {
                         <div className="space-y-[0.35em] pt-[0.15em]">
                           <p className="text-[0.85em] text-emerald-800 font-bold flex items-center gap-[0.35em]">
                             <Check className="w-[1.2em] h-[1.2em] text-[#16a34a] flex-shrink-0" />
-                            <span>{gstinLive.data.legalName || "Valid Active GSTIN"}</span>
+                            <span>GSTIN verified</span>
                           </p>
-                          {/* Info chips: State, PAN, and Trade name if present */}
+                          {/* Info chips: Legal name, State, PAN */}
                           <div className="flex flex-wrap items-center gap-[0.45em] pt-[0.15em]">
+                            {gstinLive.data.legalName && (
+                              <span className="inline-flex items-center px-[0.65em] py-[0.2em] rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 text-[0.8em] font-semibold">
+                                {gstinLive.data.legalName}
+                              </span>
+                            )}
                             <span className="inline-flex items-center px-[0.65em] py-[0.2em] rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[0.8em] font-semibold">
                               State: {gstinLive.data.stateName} ({gstinLive.data.stateCode})
                             </span>
@@ -1623,9 +1653,9 @@ export default function QuotePage() {
                         </div>
                       ) : gstinLive.status === "soft" ? (
                         <div className="space-y-[0.3em] pt-[0.1em]">
-                          <p className="text-[0.78em] text-slate-600 font-medium flex items-center gap-[0.3em]">
-                            <Info className="w-[1.1em] h-[1.1em] text-slate-500 flex-shrink-0" />
-                            <span>{gstinLive.message || "Format valid (live verification unavailable). You can proceed."}</span>
+                          <p className="text-[0.82em] text-emerald-800 font-semibold flex items-center gap-[0.35em]">
+                            <Check className="w-[1.15em] h-[1.15em] text-[#16a34a] flex-shrink-0" />
+                            <span>Format looks valid. We&apos;ll confirm it before invoicing.</span>
                           </p>
                           <div className="flex flex-wrap items-center gap-[0.4em] pt-[0.1em]">
                             <span className="inline-flex items-center px-[0.55em] py-[0.15em] rounded-md bg-slate-100 border border-slate-200 text-slate-700 text-[0.78em] font-semibold">
@@ -1642,13 +1672,20 @@ export default function QuotePage() {
                         </p>
                       )
                     ) : (
-                      <p className="text-[0.75em] text-slate-400">
+                      <p className="text-[0.82em] text-slate-600">
                         Enter your 15-character Goods and Services Tax Identification Number.
                       </p>
                     )}
                     {fieldErrors.gstin && (
                       <p className="text-[0.78em] text-red-600 font-medium mt-[0.25em]">
                         {fieldErrors.gstin}
+                      </p>
+                    )}
+
+                    {/* Gifting ITC Note */}
+                    {/gift/i.test(formData.buyerType || "") && (
+                      <p className="text-[0.76em] text-amber-800 bg-amber-50/80 border border-amber-200/80 rounded-[0.5em] px-[0.65em] py-[0.4em] mt-[0.3em] leading-snug">
+                        Input tax credit is generally not available on goods given as gifts. Please check with your accountant.
                       </p>
                     )}
 
@@ -1664,7 +1701,7 @@ export default function QuotePage() {
                 )}
 
                 {/* Form grid: one column on <=900px, two-column on desktop */}
-                <div className="form-grid grid grid-cols-1 min-[900px]:grid-cols-2 gap-[0.5em]">
+                <div className="form-grid grid grid-cols-1 min-[900px]:grid-cols-2 gap-4">
                 {/* 1. Your name */}
                 <div>
                   <label htmlFor="q-name" className="text-[0.88em] font-medium text-slate-700 block mb-[0.2em]">
@@ -1687,29 +1724,7 @@ export default function QuotePage() {
                   {fieldErrors.name && <p className="text-[0.76em] text-red-600 font-medium mt-[0.2em]">{fieldErrors.name}</p>}
                 </div>
 
-                {/* 2. Company */}
-                <div>
-                  <label htmlFor="q-company" className="text-[0.88em] font-medium text-slate-700 block mb-[0.2em]">
-                    {hasGstin ? "Company / legal name *" : "Company *"}
-                  </label>
-                  <input
-                    id="q-company"
-                    name="company"
-                    required
-                    placeholder="Freshworks India"
-                    value={formData.company}
-                    onChange={(e) => {
-                      setFormData({ ...formData, company: e.target.value });
-                      if (fieldErrors.company) setFieldErrors((prev) => ({ ...prev, company: "" }));
-                    }}
-                    className={`w-full text-[16px] min-[900px]:text-[1em] py-[0.5em] px-[0.75em] bg-white border rounded-[0.6em] text-slate-900 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1b5e3f]/20 focus:border-[#1b5e3f] transition-all ${
-                      fieldErrors.company ? "border-red-400 focus:ring-red-400/20 focus:border-red-400 bg-red-50/10" : "border-slate-200"
-                    }`}
-                  />
-                  {fieldErrors.company && <p className="text-[0.76em] text-red-600 font-medium mt-[0.2em]">{fieldErrors.company}</p>}
-                </div>
-
-                {/* 3. Work email */}
+                {/* 2. Work email */}
                 <div>
                   <label htmlFor="q-email" className="text-[0.88em] font-medium text-slate-700 block mb-[0.2em]">
                     Work email *
@@ -1735,6 +1750,28 @@ export default function QuotePage() {
                     }`}
                   />
                   {fieldErrors.email && <p className="text-[0.76em] text-red-600 font-medium mt-[0.2em]">{fieldErrors.email}</p>}
+                </div>
+
+                {/* 3. Company (full width so long company names never cut off awkwardly) */}
+                <div className="min-[900px]:col-span-2">
+                  <label htmlFor="q-company" className="text-[0.88em] font-medium text-slate-700 block mb-[0.2em]">
+                    {hasGstin ? "Company / legal name *" : "Company *"}
+                  </label>
+                  <input
+                    id="q-company"
+                    name="company"
+                    required
+                    placeholder="Freshworks India"
+                    value={formData.company}
+                    onChange={(e) => {
+                      setFormData({ ...formData, company: e.target.value });
+                      if (fieldErrors.company) setFieldErrors((prev) => ({ ...prev, company: "" }));
+                    }}
+                    className={`w-full text-[16px] min-[900px]:text-[1em] py-[0.5em] px-[0.75em] bg-white border rounded-[0.6em] text-slate-900 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1b5e3f]/20 focus:border-[#1b5e3f] transition-all ${
+                      fieldErrors.company ? "border-red-400 focus:ring-red-400/20 focus:border-red-400 bg-red-50/10" : "border-slate-200"
+                    }`}
+                  />
+                  {fieldErrors.company && <p className="text-[0.76em] text-red-600 font-medium mt-[0.2em]">{fieldErrors.company}</p>}
                 </div>
 
                 {/* 4. Phone / WhatsApp */}
@@ -1766,8 +1803,8 @@ export default function QuotePage() {
                   {fieldErrors.phone && <p className="text-[0.76em] text-red-600 font-medium mt-[0.2em]">{fieldErrors.phone}</p>}
                 </div>
 
-                {/* 5. Order purpose (full width) */}
-                <div className="min-[900px]:col-span-2 relative" ref={purposeRef}>
+                {/* 5. Order purpose */}
+                <div className="relative" ref={purposeRef}>
                   <label className="text-[0.88em] font-medium text-slate-700 block mb-[0.2em]">
                     Order purpose
                   </label>
@@ -1875,8 +1912,8 @@ export default function QuotePage() {
                   {fieldErrors.pin && <p className="text-[0.76em] text-red-600 font-medium mt-[0.2em]">{fieldErrors.pin}</p>}
                 </div>
 
-                {/* 8. Required by */}
-                <div>
+                {/* 8. Required by (full width) */}
+                <div className="min-[900px]:col-span-2">
                   <label htmlFor="q-date" className="text-[0.88em] font-medium text-slate-700 block mb-[0.2em]">
                     Required by
                   </label>
@@ -1890,33 +1927,13 @@ export default function QuotePage() {
                   />
                 </div>
 
-                {/* 9. GSTIN (optional) - shown when non-GST mode to maintain identical layout */}
-                {!hasGstin && (
-                  <div>
-                    <label htmlFor="q-gstin" className="text-[0.88em] font-medium text-slate-700 block mb-[0.2em]">
-                      GSTIN (optional)
-                    </label>
-                    <input
-                      id="q-gstin"
-                      name="gstin"
-                      placeholder="07AAAAA0000A1Z5"
-                      value={formData.gstin}
-                      onChange={(e) => {
-                        const val = e.target.value.toUpperCase().replace(/\s+/g, "").slice(0, 15);
-                        setFormData({ ...formData, gstin: val });
-                      }}
-                      className="w-full text-[16px] min-[900px]:text-[1em] py-[0.5em] px-[0.75em] bg-white border border-slate-200 rounded-[0.6em] text-slate-900 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1b5e3f]/20 focus:border-[#1b5e3f] uppercase font-mono"
-                    />
-                  </div>
-                )}
-
                 {/* 10. Additional information (full width, textarea min-height 4.2em) */}
                 <div className="min-[900px]:col-span-2">
                   <div className="flex items-center justify-between mb-[0.2em]">
                     <label htmlFor="q-notes" className="text-[0.88em] font-medium text-slate-700 block">
-                      Additional information <span className="font-normal text-slate-400">(optional)</span>
+                      Additional information <span className="font-normal text-slate-500">(optional)</span>
                     </label>
-                    <span className="text-[0.76em] text-slate-400">
+                    <span className="text-[0.82em] text-slate-600">
                       {formData.notes?.length || 0}/2000
                     </span>
                   </div>
@@ -1975,12 +1992,12 @@ export default function QuotePage() {
 
               </div>
 
-              {/* Form Submit Area: Pinned at bottom (flex: none) */}
-              <div className="form-submit-area flex-none flex-shrink-0 mt-2.5 pt-2 border-t border-slate-100">
+              {/* Form Submit Area */}
+              <div className="form-submit-area flex-none flex-shrink-0 mt-6 pt-4 border-t border-slate-100">
                 {!isAuthenticated && !user ? (
                   <Link
                     href="/login?redirect=/quote"
-                    className="w-full py-2.5 sm:py-3 px-5 rounded-lg sm:rounded-xl font-bold text-[13.5px] sm:text-[14px] tracking-wide transition-all duration-200 flex items-center justify-center gap-2 bg-[#1b5e3f] hover:bg-[#164e34] text-white cursor-pointer shadow-sm hover:shadow-md active:scale-[0.99]"
+                    className="w-full py-3 px-5 rounded-lg sm:rounded-xl font-bold text-[13.5px] sm:text-[14px] tracking-wide transition-all duration-200 flex items-center justify-center gap-2 bg-[#16a34a] hover:bg-[#15803d] text-white cursor-pointer shadow-sm hover:shadow-md active:scale-[0.99]"
                   >
                     <Lock className="w-4 h-4 flex-shrink-0" />
                     <span>Login first to submit quote</span>
@@ -1989,10 +2006,10 @@ export default function QuotePage() {
                   <button
                     type="submit"
                     disabled={state.busy || items.length === 0 || !canSubmit}
-                    className={`w-full py-2.5 sm:py-3 px-5 rounded-lg sm:rounded-xl font-bold text-[13.5px] sm:text-[14px] tracking-wide transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md cursor-pointer ${
+                    className={`w-full py-3 px-5 rounded-lg sm:rounded-xl font-bold text-[13.5px] sm:text-[14px] tracking-wide transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md cursor-pointer ${
                       state.busy
-                        ? "bg-[#1b5e3f] text-white cursor-wait opacity-80"
-                        : "bg-[#1b5e3f] hover:bg-[#164e34] text-white active:scale-[0.99]"
+                        ? "bg-[#16a34a] text-white cursor-wait opacity-80"
+                        : "bg-[#16a34a] hover:bg-[#15803d] text-white active:scale-[0.99]"
                     } disabled:opacity-50 disabled:cursor-not-allowed`}
                   >
                     {state.busy ? (
@@ -2082,16 +2099,9 @@ export default function QuotePage() {
                             <span>🔗</span> Add-on{item.parentName ? ` with ${item.parentName}` : ""}
                           </span>
                         ) : (
-                          <>
-                            <span className="hidden sm:inline-flex text-[9px] sm:text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.2 rounded-full items-center gap-0.5 flex-shrink-0">
-                              <span>📦</span> Primary
-                            </span>
-                            {item.discountPct > 0 && (
-                              <span className="sm:hidden text-[9px] font-extrabold text-[#15803d] bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded-full flex items-center gap-0.5 flex-shrink-0">
-                                {item.discountPct}% off
-                              </span>
-                            )}
-                          </>
+                          <span className="inline-flex text-[9px] sm:text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.2 rounded-full items-center gap-0.5 flex-shrink-0">
+                            <span>📦</span> Primary
+                          </span>
                         )}
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5 mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-slate-500">

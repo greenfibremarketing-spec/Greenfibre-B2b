@@ -24,7 +24,7 @@ const CATEGORY_SHORT_DESCRIPTIONS = {
   "gift-boxes-hampers": "Curated eco-friendly gift hampers and custom-branded sets crafted from upcycled crop waste for every occasion.",
   "drinkware": "Lightweight, unbreakable, and heat-resistant drinkware made with rice husk and bamboo fibers for daily enterprise use.",
   "tableware": "Microwave and dishwasher-safe dining essentials, bowls, plates, and platters crafted from natural crop biocomposite.",
-  "kitchen-dining": "Bento lunchboxes, airtight canisters, and daily kitchen essentials made from durable agricultural rice husk composite.",
+  "kitchen-dining": "Airtight canisters, serving bowls, casseroles, and daily kitchen essentials made from durable agricultural rice husk composite.",
   "home-living": "Eco-friendly tabletop planters, organizers, and home decor pieces crafted with agricultural crop-waste composite.",
   "storage-organizers": "Durable multipurpose storage caddies, organizers, and baskets made with natural biocomposite materials."
 };

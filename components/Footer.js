@@ -1,13 +1,35 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ShieldCheck, Mail, Phone, MapPin, FileText, CheckCircle2 } from "lucide-react";
-import { categories } from "@/lib/categories";
+import { categories, matchesProductCategory } from "@/lib/categories";
 
 export default function Footer() {
   const pathname = usePathname();
+  const [activeCategories, setActiveCategories] = useState(categories);
+
+  useEffect(() => {
+    let mounted = true;
+    fetch("/api/products")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!mounted || !Array.isArray(data?.products)) return;
+        const prods = data.products;
+        const withProducts = categories.filter((cat) =>
+          prods.some((p) => matchesProductCategory(p, cat.name))
+        );
+        if (withProducts.length > 0) {
+          setActiveCategories(withProducts);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   // Hide footer on auth pages
   if (pathname === "/status/login" || pathname === "/login" || pathname === "/signup" || pathname === "/forgot-password") {
@@ -48,7 +70,7 @@ export default function Footer() {
               Product Collections
             </h3>
             <ul className="space-y-2.5 text-xs text-slate-600">
-              {categories.map((cat) => (
+              {activeCategories.map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     href={`/category/${cat.slug}`}
@@ -61,47 +83,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Wholesale & Corporate Solutions */}
+          {/* Column 3: Wholesale & Bulk Supply */}
           <div className="space-y-3.5">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
               Wholesale &amp; Bulk Supply
             </h3>
             <ul className="space-y-2.5 text-xs text-slate-600">
-              <li>
-                <Link href="/wholesale-kitchenware" className="hover:text-brand-700 transition-colors font-medium">
-                  Wholesale Kitchenware India
-                </Link>
-              </li>
-              <li>
-                <Link href="/bulk-tableware" className="hover:text-brand-700 transition-colors font-medium">
-                  Bulk Tableware Supplier
-                </Link>
-              </li>
-              <li>
-                <Link href="/eco-lunch-boxes" className="hover:text-brand-700 transition-colors font-medium">
-                  Eco-Friendly Lunch Boxes
-                </Link>
-              </li>
-              <li>
-                <Link href="/wholesale-drinkware" className="hover:text-brand-700 transition-colors font-medium">
-                  Wholesale Drinkware &amp; Bottles
-                </Link>
-              </li>
-              <li>
-                <Link href="/corporate-gifting" className="hover:text-brand-700 transition-colors">
-                  Corporate Gifts Bulk India
-                </Link>
-              </li>
-              <li>
-                <Link href="/custom-branded-water-bottles" className="hover:text-brand-700 transition-colors">
-                  Custom Branded Water Bottles
-                </Link>
-              </li>
-              <li>
-                <Link href="/diwali-corporate-gifts" className="hover:text-brand-700 transition-colors">
-                  Sustainable Diwali Hampers
-                </Link>
-              </li>
+              {activeCategories.map((cat) => (
+                <li key={`wholesale-${cat.slug}`}>
+                  <Link
+                    href={`/category/${cat.slug}`}
+                    className="hover:text-brand-700 transition-colors font-medium"
+                  >
+                    {cat.name}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link href="/story" className="hover:text-brand-700 transition-colors">
                   Our Story
@@ -120,7 +117,7 @@ export default function Footer() {
                 <MapPin className="w-3.5 h-3.5 text-slate-400 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-slate-800 block">Office Address:</strong>
-                  Udyog Kendra 2, Greater Noida, Gautam Buddha Nagar (U.P.) 201306
+                  Plot no: 334, Udyog Kendra 2, Ecotech III, Greater Noida, Uttar Pradesh 201306
                 </span>
               </div>
               <div className="pt-1.5 text-slate-700 space-y-1.5">
@@ -129,10 +126,10 @@ export default function Footer() {
                   <span>
                     Email:{" "}
                     <a
-                      href="mailto:support.greenfibre@gmail.com"
+                      href="mailto:info@greenfibre.org"
                       className="font-bold text-slate-900 hover:text-brand-700 underline"
                     >
-                      support.greenfibre@gmail.com
+                      info@greenfibre.org
                     </a>
                   </span>
                 </div>

@@ -5,7 +5,9 @@
   top: max(16px, env(safe-area-inset-top, 16px));
   left: 50%;
   transform: translateX(-50%);
-  width: min(1240px, calc(100% - 32px));
+  width: 100%;
+  max-width: 1440px;
+  padding: 0 16px;
   z-index: 50;
   box-sizing: border-box;
 }
@@ -14,9 +16,25 @@
   position: sticky;
   top: max(16px, env(safe-area-inset-top, 16px));
   margin: 16px auto 20px;
-  width: min(1240px, calc(100% - 32px));
+  width: 100%;
+  max-width: 1440px;
+  padding: 0 16px;
   z-index: 50;
   box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .headerHome,
+  .headerOther {
+    padding: 0 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .headerHome,
+  .headerOther {
+    padding: 0 32px;
+  }
 }
 
 .pill {

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { jwtVerify } from "jose";
 import { ObjectId } from "mongodb";
+import { getJwtSecretBytes } from "@/lib/jwtSecret";
 
 export async function GET(req) {
   try {
@@ -15,9 +16,7 @@ export async function GET(req) {
     }
 
     // Verify JWT
-    const secret = new TextEncoder().encode(
-      process.env.JWT_SECRET || "greenfibre_b2b_secret_key_2024"
-    );
+    const secret = getJwtSecretBytes();
 
     let payload;
     try {
@@ -61,7 +60,7 @@ export async function GET(req) {
       businessType: user.businessType || "",
       gstin: user.gstin || "",
       role: user.role || "b2b_client",
-      isB2BVerified: user.isB2BVerified ?? true,
+      isB2BVerified: Boolean(user.isB2BVerified),
       accountType: "B2B",
     };
 

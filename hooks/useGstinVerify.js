@@ -72,7 +72,7 @@ export function useGstinVerify(gstin, options = {}) {
       if (abortControllerRef.current) abortControllerRef.current.abort();
       setStatus("invalid");
       setData(null);
-      setMessage(localValidation.error);
+      setMessage("Please check your GSTIN.");
       return;
     }
 
@@ -105,28 +105,24 @@ export function useGstinVerify(gstin, options = {}) {
           if (result.data.isActive) {
             setStatus("verified");
             setData(result.data);
-            setMessage(`✓ ${result.data.legalName || result.data.tradeName || "Valid Active GSTIN"}`);
+            setMessage("GSTIN verified");
           } else {
-            // Cancelled or Suspended -> Hard reject
+            // Cancelled or Suspended -> Hard reject (never use fallback tick)
             setStatus("rejected");
             setData(result.data);
-            setMessage(
-              `GSTIN status is ${result.data.status || "Inactive"}. An active GSTIN is required.`
-            );
+            setMessage("Please check your GSTIN.");
           }
         } else if (!result.ok) {
           if (result.soft) {
-            // Soft failure: local format passed, live service unavailable
+            // Soft failure: local format passed, API limit/timeout/error
             setStatus("soft");
             setData(null);
-            setMessage(
-              "GST records service temporarily unavailable. Format is valid; you can proceed with your quote."
-            );
+            setMessage("Format looks valid. We'll confirm it before invoicing.");
           } else {
-            // Hard failure: NOT_FOUND or invalid
+            // Hard failure: invalid or cancelled in GST records
             setStatus("rejected");
             setData(null);
-            setMessage(result.message || "GSTIN not found in official GST records.");
+            setMessage("Please check your GSTIN.");
           }
         }
       } catch (err) {
@@ -134,9 +130,7 @@ export function useGstinVerify(gstin, options = {}) {
         // Network or fetch error is soft
         setStatus("soft");
         setData(null);
-        setMessage(
-          "GST live verification offline. Format is valid; you can proceed with your quote."
-        );
+        setMessage("Format looks valid. We'll confirm it before invoicing.");
       }
     }, 400);
 
@@ -146,8 +140,12 @@ export function useGstinVerify(gstin, options = {}) {
     };
   }, [clean, enabled, localValidation.valid, localValidation.error]);
 
+  const gstinStatus =
+    status === "verified" ? "api_verified" : status === "soft" ? "format_only" : null;
+
   return {
     status,
+    gstinStatus,
     data,
     message,
     localValidation

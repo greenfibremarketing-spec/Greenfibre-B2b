@@ -643,9 +643,7 @@ function normalizeImageUrl(img) {
 }
 
 export default function ProductDetailView({ product, context, relatedProducts: rawRelated = [] }) {
-  const relatedProducts = (rawRelated || []).filter(
-    (rel) => rel && !String(rel.slug || rel.name || "").toLowerCase().includes("tulsi")
-  );
+  const relatedProducts = (rawRelated || []).filter(Boolean);
   const { add, addBatch, updateCustomizations, items, showToast } = useQuote() || {};
   const [mounted, setMounted] = useState(false);
 

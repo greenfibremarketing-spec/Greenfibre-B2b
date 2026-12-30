@@ -53,7 +53,7 @@ export default function UserNav() {
           Sign In
         </Link>
         <Link
-          href="/signup"
+          href="/login"
           className="px-3.5 inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 hover:border-slate-300 rounded-xl transition-all shadow-2xs active:scale-95 flex-shrink-0 h-10"
           aria-label="Register B2B Account"
         >

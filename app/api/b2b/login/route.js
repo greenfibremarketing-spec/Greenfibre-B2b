@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import crypto from "crypto";
 import { SignJWT } from "jose";
+import { getJwtSecretBytes } from "@/lib/jwtSecret";
 
 // Hash password using SHA-256 (matches register route hashing)
 function hashPassword(password) {
@@ -10,9 +11,7 @@ function hashPassword(password) {
 
 // Sign a JWT token
 async function signToken(payload) {
-  const secret = new TextEncoder().encode(
-    process.env.JWT_SECRET || "greenfibre_b2b_secret_key_2024"
-  );
+  const secret = getJwtSecretBytes();
   return new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()

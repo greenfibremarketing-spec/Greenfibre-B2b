@@ -1,6 +1,7 @@
 "use client";
 
 import { ExternalLink } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 export const WHATSAPP_NUMBER = "919217988874";
 export const WHATSAPP_DISPLAY_PHONE = "+91 92179 88874";
@@ -68,10 +69,17 @@ export function NavbarWhatsAppQuote({ className = "" }) {
  * Sticky on bottom-right on both mobile and desktop with luxury styling & animated pulse.
  */
 export function FloatingWhatsAppQuote() {
+  const pathname = usePathname();
+  const isQuotePage = pathname === "/quote";
+
   return (
     <aside
       aria-label="Quick WhatsApp Quote"
-      className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-30 flex items-center flex-row-reverse gap-2 pointer-events-auto select-none"
+      className={
+        isQuotePage
+          ? "fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-30 flex items-center flex-row gap-3 pointer-events-auto select-none"
+          : "fixed bottom-4 right-4 md:bottom-6 md:right-6 z-30 flex items-center flex-row-reverse gap-3 pointer-events-auto select-none"
+      }
     >
       {/* Floating Action Trigger */}
       <a
@@ -79,12 +87,9 @@ export function FloatingWhatsAppQuote() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Request Instant Quote on WhatsApp"
-        className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-emerald-600 via-[#25D366] to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-[0_6px_25px_rgba(22,163,74,0.45)] hover:shadow-[0_8px_32px_rgba(22,163,74,0.6)] border-2 border-white/90 transition-all duration-300 hover:scale-108 active:scale-95 group cursor-pointer"
+        className="relative flex-shrink-0 flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-emerald-600 via-[#25D366] to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-[0_6px_25px_rgba(22,163,74,0.45)] hover:shadow-[0_8px_32px_rgba(22,163,74,0.6)] border-2 border-white/90 transition-all duration-300 hover:scale-105 active:scale-95 group cursor-pointer overflow-hidden"
         title="Chat on WhatsApp (+91 92179 88874) for instant quote"
       >
-        {/* Soft Ambient Radiance Pulse Ring */}
-        <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-40 animate-ping pointer-events-none" />
-
         {/* Gloss Top Specular Light */}
         <span className="absolute inset-x-1.5 top-1 h-3 rounded-full bg-gradient-to-b from-white/40 to-transparent pointer-events-none" />
 
@@ -92,12 +97,12 @@ export function FloatingWhatsAppQuote() {
         <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7 text-white drop-shadow-md group-hover:scale-110 transition-transform duration-200 relative z-10" />
       </a>
 
-      {/* Floating Pill Tooltip / Label (Visible on desktop or on hover) */}
+      {/* Floating Pill Tooltip / Label (Visible on desktop) */}
       <a
         href={WHATSAPP_QUOTE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur-md border border-emerald-200 shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_6px_24px_rgba(22,163,74,0.2)] text-slate-800 transition-all duration-200 hover:-translate-x-1 group/pill"
+        className="hidden md:flex flex-shrink-0 items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur-md border border-emerald-200 shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_6px_24px_rgba(22,163,74,0.2)] text-slate-800 transition-all duration-200 group/pill"
       >
         <div className="flex flex-col text-left">
           <span className="text-[12px] font-extrabold text-slate-900 group-hover/pill:text-emerald-700 transition-colors flex items-center gap-1 leading-tight">

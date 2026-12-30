@@ -13,17 +13,26 @@ export function middleware(request) {
   // SEO routes perform JWT and administrator checks on the server. Let them
   // handle missing/expired sessions before the customer registration redirect.
   if (pathname === "/status" || pathname.startsWith("/status/")) {
-    if (pathname !== "/status/login" && !request.cookies.get("b2b_token")?.value) {
+    const statusToken = request.cookies.get("token")?.value || request.cookies.get("b2b_token")?.value;
+    if (pathname !== "/status/login" && !statusToken) {
       return NextResponse.redirect(new URL("/status/login", request.url));
     }
     return NextResponse.next();
   }
 
-  // Public paths that do not require authentication
-  const isAuthPage =
-    pathname.startsWith("/login") ||
-    pathname.startsWith("/signup") ||
-    pathname.startsWith("/forgot-password");
+  // Redirect legacy password/signup routes to unified /login
+  if (
+    pathname === "/signup" ||
+    pathname === "/forgot-password" ||
+    pathname === "/reset-password"
+  ) {
+    const loginUrl = new URL("/login", request.url);
+    if (destination && destination.startsWith("/") && !destination.startsWith("//")) {
+      loginUrl.searchParams.set("redirect", destination);
+    }
+    return NextResponse.redirect(loginUrl);
+  }
+  const isAuthPage = pathname.startsWith("/login");
   const isPublicAsset =
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
@@ -35,6 +44,19 @@ export function middleware(request) {
 
   if (isPublicAsset) {
     return NextResponse.next();
+  }
+
+  // 301 Permanent redirects for retired footer landing pages
+  const retiredRedirects = {
+    "/wholesale-kitchenware": "/category/kitchen-dining",
+    "/bulk-tableware": "/category/tableware",
+    "/eco-lunch-boxes": "/products",
+    "/wholesale-drinkware": "/category/drinkware",
+    "/custom-branded-water-bottles": "/category/drinkware",
+    "/diwali-corporate-gifts": "/category/gift-boxes-hampers",
+  };
+  if (retiredRedirects[pathname]) {
+    return NextResponse.redirect(new URL(retiredRedirects[pathname], request.url), { status: 301 });
   }
 
   // 301 Permanent redirect from alias /our-story to canonical /story
@@ -60,8 +82,8 @@ export function middleware(request) {
     }
   }
 
-  // Check for b2b_token in cookies
-  const token = request.cookies.get("b2b_token")?.value;
+  // Check for HttpOnly session cookie
+  const token = request.cookies.get("token")?.value || request.cookies.get("b2b_token")?.value;
   const isAuthenticated = Boolean(token && token.trim().length > 0);
 
   // Public pages that do not require authentication for browsing
@@ -70,8 +92,6 @@ export function middleware(request) {
     pathname.startsWith("/products") ||
     pathname.startsWith("/category") ||
     pathname.startsWith("/corporate-gifting") ||
-    pathname.startsWith("/custom-branded-water-bottles") ||
-    pathname.startsWith("/diwali-corporate-gifts") ||
     pathname.startsWith("/story") ||
     pathname.startsWith("/our-story") ||
     pathname.startsWith("/terms") ||
@@ -80,11 +100,11 @@ export function middleware(request) {
     pathname.startsWith("/contact") ||
     isAuthPage;
 
-  // If user is NOT authenticated and trying to access strictly protected routes (e.g. /quote)
+  // If user is NOT authenticated and trying to access strictly protected routes
   if (!isAuthenticated && !isPublicPage) {
-    const signupUrl = new URL("/signup", request.url);
-    signupUrl.searchParams.set("redirect", pathname);
-    return NextResponse.redirect(signupUrl);
+    const loginUrl = new URL("/login", request.url);
+    loginUrl.searchParams.set("redirect", pathname);
+    return NextResponse.redirect(loginUrl);
   }
 
   return NextResponse.next();

@@ -13,12 +13,6 @@ export default function robots() {
           "/terms",
           "/privacy",
           "/corporate-gifting",
-          "/custom-branded-water-bottles",
-          "/diwali-corporate-gifts",
-          "/wholesale-kitchenware",
-          "/eco-lunch-boxes",
-          "/bulk-tableware",
-          "/wholesale-drinkware",
           "/api/seo/image/"
         ],
         disallow: [

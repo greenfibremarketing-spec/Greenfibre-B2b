@@ -55,6 +55,7 @@ export async function POST(req) {
     let verifiedLegalName = null;
     let verifiedTradeName = null;
     let verifiedGstStatus = null;
+    let gstinVerificationStatus = null;
     let verifiedAt = null;
 
     if (buyerType === "gst") {
@@ -63,17 +64,17 @@ export async function POST(req) {
 
       if (!liveResult.ok) {
         if (!liveResult.soft) {
-          // Hard rejection (e.g. NOT_FOUND or INVALID_FORMAT)
+          // Hard rejection (NOT_FOUND, CANCELLED, or INVALID_FORMAT)
           return NextResponse.json(
-            { error: liveResult.message || "Invalid or unregistered GSTIN. Please check your GST number." },
+            { error: "Please check your GSTIN." },
             { status: 422 }
           );
         }
-        // Soft failure: format passed local check, but upstream API unavailable/out of credits
+        // Soft failure: format passed local check, but upstream API unavailable/limit reached
         const local = validateGstin(rawGstin);
         if (!local.valid) {
           return NextResponse.json(
-            { error: local.error || "Please provide a valid 15-character GSTIN." },
+            { error: "Please check your GSTIN." },
             { status: 422 }
           );
         }
@@ -81,18 +82,19 @@ export async function POST(req) {
         gstinState = `${local.stateName} (${local.stateCode})`;
         pan = local.pan;
         isLiveVerified = false;
-        verifiedGstStatus = "Unverified (Service Offline)";
+        gstinVerificationStatus = "format_only";
+        verifiedGstStatus = "format_only";
       } else {
         // Successful verification from gstinapi.in
         if (!liveResult.data.isActive) {
-          // Cancelled or Suspended -> Hard rejection
           return NextResponse.json(
-            { error: `GSTIN status is ${liveResult.data.status || "Inactive"}. An active GSTIN is required.` },
+            { error: "Please check your GSTIN." },
             { status: 422 }
           );
         }
 
         isLiveVerified = true;
+        gstinVerificationStatus = "api_verified";
         verifiedLegalName = liveResult.data.legalName;
         verifiedTradeName = liveResult.data.tradeName;
         verifiedGstStatus = liveResult.data.status;
@@ -119,6 +121,7 @@ export async function POST(req) {
       pin: s("pin", 10),
       date: s("date", 30),
       gstin: buyerType === "gst" ? (gstinValidation?.gstin || rawGstin) : "",
+      gstinVerificationStatus,
       notes: s("notes", 5000)
     };
 
@@ -335,6 +338,7 @@ export async function POST(req) {
       legalName: verifiedLegalName,
       tradeName: verifiedTradeName,
       gstStatus: verifiedGstStatus,
+      gstinVerificationStatus,
       verified: isLiveVerified,
       verifiedAt,
       taxSplit: taxCalc.taxSplit,
@@ -386,12 +390,38 @@ export async function POST(req) {
       console.warn("[Order Counter] Could not increment counter, using reference as orderNumber:", counterErr.message);
     }
 
+    // Verify B2B verification status server-side from session cookie (never trust client body)
+    let serverVerifiedB2B = false;
+    let serverUserId = b.userId || null;
+    try {
+      const cookieToken = req.cookies.get("token")?.value || req.cookies.get("b2b_token")?.value;
+      if (cookieToken) {
+        const backendUrl = (process.env.B2B_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:5500").replace(/\/+$/, "");
+        const meRes = await fetch(`${backendUrl}/api/users/me`, {
+          headers: { Authorization: `Bearer ${cookieToken}` },
+          cache: "no-store",
+        });
+        if (meRes.ok) {
+          const meData = await meRes.json().catch(() => ({}));
+          const u = meData?.user;
+          if (u) {
+            serverUserId = u.id || u._id || serverUserId;
+            serverVerifiedB2B = Boolean(
+              u.accountType === "B2B" &&
+              (u.b2bProfile?.verificationStatus === "verified" || u.verificationStatus === "verified") &&
+              u.isB2BVerified
+            );
+          }
+        }
+      }
+    } catch {}
+
     // 2. Build full order document matching greenfibre.orders schema
     const orderDocument = {
       orderNumber,
       reference,
       b2bReference: reference,
-      user: b.userId || null,
+      user: serverUserId,
       orderChannel: "b2b", // Schema field where b2b or b2c is written so dashboard identifies B2B orders
       orderType: "b2b",
       channel: "b2b",
@@ -434,6 +464,7 @@ export async function POST(req) {
       legalName: pricing.legalName || null,
       tradeName: pricing.tradeName || null,
       gstStatus: pricing.gstStatus || null,
+      gstinVerificationStatus: pricing.gstinVerificationStatus || null,
       verified: Boolean(pricing.verified),
       verifiedAt: pricing.verifiedAt || null,
       taxSplit: pricing.taxSplit,
@@ -483,10 +514,11 @@ export async function POST(req) {
       b2bDetails: {
         company: client.company,
         gstin: client.gstin,
+        gstinVerificationStatus: pricing.gstinVerificationStatus || null,
         buyerType: client.buyerType,
         requiredBy: client.date,
         notes: client.notes,
-        isB2BVerified: Boolean(b.isB2BVerified),
+        isB2BVerified: serverVerifiedB2B,
         pdfGenerated: Boolean(pdfBuffer),
         reference
       },
@@ -515,15 +547,14 @@ export async function POST(req) {
       client,
       items,
       pricing,
-      userId: b.userId || null,
-      isB2BVerified: Boolean(b.isB2BVerified),
+      userId: serverUserId,
+      isB2BVerified: serverVerifiedB2B,
+      gstinVerificationStatus: pricing.gstinVerificationStatus || null,
       pdfGenerated: Boolean(pdfBuffer),
       status: "New",
       createdAt: new Date(),
       updatedAt: new Date()
     };
-
-    // 3. Persist order & enquiry to databases
     let createdOrderId = null;
     let mainDatabase = null;
     try {

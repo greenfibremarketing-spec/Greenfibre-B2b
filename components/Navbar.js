@@ -194,7 +194,7 @@ function NavbarInner({ canManageSeo = false }) {
                   Sign In
                 </Link>
                 <Link
-                  href="/signup"
+                  href="/login"
                   className={styles.registerBtn}
                   aria-label="Register B2B Account"
                 >
@@ -302,7 +302,7 @@ function NavbarInner({ canManageSeo = false }) {
                       <span>Sign In</span>
                     </Link>
                     <Link
-                      href="/signup"
+                      href="/login"
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition-colors shadow-xs"
                     >

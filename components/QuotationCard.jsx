@@ -251,28 +251,18 @@ export default function QuotationCard({
                 {items.map((item, idx) => {
                   const lineAmount = (item.rate || 0) * (item.qty || 1);
                   const isPrimary = item.primary !== false;
-                  const discountText =
-                    item.discountLabel ||
-                    (item.mrp > item.rate
-                      ? `${Math.round(
-                          ((item.mrp - item.rate) / item.mrp) * 100
-                        )}% off`
-                      : null);
 
                   return (
                     <tr key={item.id || idx} className={styles.itemRow}>
                       <td className={styles.colNum}>{idx + 1}</td>
                       <td className={styles.colItem}>
-                        {/* Line 1: Name [discount badge instead of Primary / Add-on tag] */}
+                        {/* Line 1: Name + Primary / Add-on tag */}
                         <div className={styles.itemTitleRow}>
                           <span className={styles.itemName}>{item.name}</span>
-                          {!isPrimary && (
+                          {!isPrimary ? (
                             <span className={styles.tagAddon}>Add-on</span>
-                          )}
-                          {discountText && (
-                            <span className={styles.discountBadge}>
-                              {discountText}
-                            </span>
+                          ) : (
+                            <span className={styles.tagPrimary}>Primary</span>
                           )}
                         </div>
 
@@ -361,13 +351,6 @@ export default function QuotationCard({
               {items.map((item, idx) => {
                 const lineAmount = (item.rate || 0) * (item.qty || 1);
                 const isPrimary = item.primary !== false;
-                const discountText =
-                  item.discountLabel ||
-                  (item.mrp > item.rate
-                    ? `${Math.round(
-                        ((item.mrp - item.rate) / item.mrp) * 100
-                      )}% off`
-                    : null);
 
                 return (
                   <div
@@ -375,19 +358,16 @@ export default function QuotationCard({
                     className={styles.twoLineItem}
                     role="listitem"
                   >
-                    {/* Line 1: [Product name] [discount badge] ............ [AMOUNT] */}
+                    {/* Line 1: [Product name] [Primary/Add-on] ............ [AMOUNT] */}
                     <div className={styles.twoLineRow1}>
                       <div className={styles.twoLineTitleGroup}>
                         <span className={styles.twoLineItemName}>
                           {item.name}
                         </span>
-                        {!isPrimary && (
+                        {!isPrimary ? (
                           <span className={styles.tagAddon}>Add-on</span>
-                        )}
-                        {discountText && (
-                          <span className={styles.discountBadge}>
-                            {discountText}
-                          </span>
+                        ) : (
+                          <span className={styles.tagPrimary}>Primary</span>
                         )}
                       </div>
                       <div className={styles.twoLineAmount}>
@@ -477,15 +457,15 @@ export default function QuotationCard({
             aria-label="Quotation Pricing Summary"
           >
             <div className={styles.pricingStack}>
-              {/* Row 1: Catalog Gross */}
+              {/* Row 1: Catalog price incl. GST */}
               <div className={styles.pricingRow}>
-                <span>Catalog gross ({unitsCount} units)</span>
+                <span>Catalog price incl. GST ({unitsCount} units)</span>
                 <span className={styles.pricingValue}>
                   {formatINR(catalogGross)}
                 </span>
               </div>
 
-              {/* Row 2: Volume Tier Discount */}
+              {/* Row 2: Volume tier discount */}
               {volumeDiscount > 0 && (
                 <div className={`${styles.pricingRow} ${styles.discountRow}`}>
                   <span>Volume tier discount</span>
@@ -495,7 +475,7 @@ export default function QuotationCard({
                 </div>
               )}
 
-              {/* Row 3: Bundle Pairing Bonus */}
+              {/* Row 3: Bundle pairing bonus */}
               {bundleBonus > 0 && (
                 <div className={`${styles.pricingRow} ${styles.discountRow}`}>
                   <span>Bundle pairing bonus ({bundlePercent}%)</span>
@@ -505,23 +485,31 @@ export default function QuotationCard({
                 </div>
               )}
 
-              {/* Row 4: Taxable Value */}
+              {/* Row 4: Total after discount (incl. GST) */}
               <div className={`${styles.pricingRow} ${styles.taxableRow}`}>
-                <span>Taxable value</span>
+                <span>Total after discount (incl. GST)</span>
+                <span className={styles.pricingValue}>
+                  {formatINR(total)}
+                </span>
+              </div>
+
+              {/* Row 5: Taxable value (excl. GST) */}
+              <div className={styles.pricingRow}>
+                <span>Taxable value (excl. GST)</span>
                 <span className={styles.pricingValue}>
                   {formatINR(taxable)}
                 </span>
               </div>
 
-              {/* Row 5: GST @ 18% (included in price) */}
+              {/* Row 6: GST @ 18% (included) */}
               <div className={styles.pricingRow}>
-                <span>GST @ 18% (included in price)</span>
+                <span>GST @ 18% (included)</span>
                 <span className={styles.pricingValue}>
                   {formatINR(gst)}
                 </span>
               </div>
 
-              {/* Row 6: Big Green Final Quotation Box */}
+              {/* Row 7: Big Green Final Quotation Box */}
               <div className={styles.finalQuotationBar}>
                 <div className={styles.finalLabelGroup}>
                   <span className={styles.finalLabel}>Final quotation</span>
@@ -532,7 +520,7 @@ export default function QuotationCard({
                 </div>
               </div>
 
-              {/* GST Note (Formal note based on GSTIN status) */}
+              {/* GST Note */}
               <div className={styles.itcBanner}>
                 <svg
                   width="15"
@@ -551,9 +539,7 @@ export default function QuotationCard({
                   <line x1="12" y1="8" x2="12.01" y2="8" />
                 </svg>
                 <span className={styles.itcText}>
-                  {isGstinProvided
-                    ? `Input tax credit of ${formatINR(gst)} is available against your GSTIN.`
-                    : `GST of ${formatINR(gst)} is included in the price. Input tax credit requires a valid GSTIN.`}
+                  {`GST of ${formatINR(gst)} is included in the price. Adding a GSTIN shows it on your invoice. Input tax credit depends on eligibility and is generally not available on gifts.`}
                 </span>
               </div>
 

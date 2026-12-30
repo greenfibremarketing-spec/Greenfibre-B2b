@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { setAuthSession } from "@/lib/auth";
 
 export default function SeoLoginForm() {
   const [email, setEmail] = useState("");
@@ -21,7 +20,6 @@ export default function SeoLoginForm() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || data.message || "Unable to sign in.");
-      setAuthSession(data.token, data.user);
       // A fresh server request updates the administrator navigation permission.
       window.location.assign("/status");
     } catch (failure) { setError(failure.message); setBusy(false); }

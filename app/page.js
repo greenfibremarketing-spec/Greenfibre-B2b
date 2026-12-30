@@ -2,7 +2,7 @@ import { applySeoSettings } from "@/lib/seo";
 import { staticSeoDefaults } from "@/lib/seo-defaults";
 import Link from "next/link";
 import Card from "@/components/Card";
-import GreeneryShowcase from "@/components/GreeneryShowcase";
+import OccasionGifting from "@/components/OccasionGifting";
 import Hero from "@/components/Hero";
 import BottleModelViewer from "@/components/BottleModelViewer";
 import JsonLd from "@/components/JsonLd";
@@ -111,10 +111,8 @@ export default async function Home() {
           )}
         </section>
 
-        {/* Lush Greenery & Sustainability Showcase Section */}
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <GreeneryShowcase />
-        </section>
+        {/* Occasion-Based Gifting Section */}
+        <OccasionGifting />
 
         {/* 3D Interactive Bottle & Laser Workshop Showcase - 3-Column Centerpiece Layout */}
         <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10" id="branding">

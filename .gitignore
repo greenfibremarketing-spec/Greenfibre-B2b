@@ -8,6 +8,8 @@
 /coverage
 /tmp/pdfs/
 /.data/
+/backups/
+backups/
 
 # next.js
 /.next/

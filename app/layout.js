@@ -132,6 +132,7 @@ export const metadata = {
   category: "B2B Wholesale",
   openGraph: {
     type: "website",
+    url: "https://trade.greenfibre.org",
     siteName: "Green Fibre B2B",
     locale: "en_IN",
     title: "Green Fibre B2B | Sustainable Tableware & Corporate Gifting",
@@ -139,6 +140,8 @@ export const metadata = {
     images: [
       {
         url: "/images/hero.jpg",
+        width: 1200,
+        height: 630,
         alt: "Green Fibre B2B - Sustainable Tableware & Corporate Gifting"
       }
     ]
@@ -158,6 +161,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={corporateFont.variable}>
       <head>
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <link rel="preconnect" href="https://api.greenfibre.org" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://api.greenfibre.org" />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-J9GF4NBD8N"
           strategy="afterInteractive"
